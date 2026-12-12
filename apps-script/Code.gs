@@ -1,0 +1,66 @@
+// 사전 설문 웹 폼 → 구글 시트
+// 웹 페이지(GitHub Pages)가 보낸 응답을 기존 응답 시트의 "웹폼 응답" 탭에 한 줄씩 쌓습니다.
+// 배포: [배포] → [새 배포] → 유형 "웹 앱" → 실행 계정 "나", 액세스 권한 "모든 사용자"
+var SHEET_ID = '1TAt5fQPo7tdf_hLqXXwLMYpKps76T3LgxIzVes_U8DE';
+var TAB = '웹폼 응답';
+
+// [키, 시트 머리글]  순서 = 시트 열 순서
+var COLS = [
+  ['session', '어느 세션을 신청하셨나요?'],
+  ['name', '이름'],
+  ['insta', '인스타그램 아이디'],
+  ['ai', '지금 쓰는 AI를 모두 골라 주세요.'],
+  ['freq', 'AI를 얼마나 자주 쓰시나요?'],
+  ['plan_ChatGPT', '쓰고 있는 AI별 요금제를 골라 주세요. [ChatGPT]'],
+  ['plan_Claude', '쓰고 있는 AI별 요금제를 골라 주세요. [Claude]'],
+  ['plan_Gemini', '쓰고 있는 AI별 요금제를 골라 주세요. [Gemini]'],
+  ['where', '클로드는 어디서 쓰시나요? 모두 골라 주세요.'],
+  ['job', '어떤 일을 하고 계신가요?'],
+  ['pain', 'AI를 쓰다가 답답했던 점을 모두 골라 주세요.'],
+  ['learn', '가장 배우고 싶은 것을 2개까지 골라 주세요.'],
+  ['make', 'AI를 활용해 어떤 콘텐츠를 만들고 싶으세요?'],
+  ['prep', '사전 준비물 체크리스트'],
+  ['focus', '워크숍에서 중점적으로 배우고 싶은 AI 활용법이 있다면 남겨 주세요.']
+];
+
+function doPost(e) {
+  try {
+    var d = JSON.parse(e.postData.contents);
+    if (d.website) return out({ ok: true }); // 스팸 봇이 숨은 칸을 채운 경우: 저장하지 않음
+    if (!d.session || !d.name || !d.insta) return out({ ok: false, error: 'missing' });
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      var sh = tab_();
+      var row = [new Date()].concat(COLS.map(function (c) {
+        return String(d[c[0]] == null ? '' : d[c[0]]).slice(0, 2000);
+      }));
+      sh.appendRow(row);
+    } finally { lock.releaseLock(); }
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  }
+}
+
+// 주소를 브라우저로 열었을 때 살아 있는지 확인용
+function doGet() { return out({ ok: true, alive: true }); }
+
+function tab_() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var sh = ss.getSheetByName(TAB);
+  if (!sh) {
+    sh = ss.insertSheet(TAB);
+    sh.appendRow(['타임스탬프'].concat(COLS.map(function (c) { return c[1]; })));
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, COLS.length + 1).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// 배포 전에 편집기에서 한 번 실행: 시트 권한을 승인하고 "웹폼 응답" 탭을 만듭니다.
+function setup() { tab_(); Logger.log('OK ' + SpreadsheetApp.openById(SHEET_ID).getUrl()); }
