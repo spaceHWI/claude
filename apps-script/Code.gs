@@ -33,7 +33,8 @@ function doPost(e) {
     try {
       var sh = tab_();
       var row = [new Date()].concat(COLS.map(function (c) {
-        return String(d[c[0]] == null ? '' : d[c[0]]).slice(0, 2000);
+        var v = String(d[c[0]] == null ? '' : d[c[0]]).slice(0, 2000);
+        return /^[=+\-@]/.test(v) ? "'" + v : v; // 수식으로 실행되지 않게
       }));
       sh.appendRow(row);
     } finally { lock.releaseLock(); }
