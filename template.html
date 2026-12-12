@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="{{BASE_BG}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 8px 단위 여백. 글자·선은 검정(#161616), 보조 글자는 #3b2a20 */
+:root{--bg:{{BASE_BG}};--ink:#161616;--mu:#3b2a20;--u:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .6s ease;font-size:17px;line-height:1.5;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:calc(var(--u)*5) calc(var(--u)*3) calc(var(--u)*10)}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px;line-height:1}
+.hero{margin-top:calc(var(--u)*5);display:flex;gap:calc(var(--u)*4);align-items:center}
+.hero svg{width:144px;height:auto;flex:none;color:var(--ink)}
+.t{font-weight:800;font-size:32px;line-height:1.15;letter-spacing:-.8px}
+.s{margin-top:calc(var(--u)*2);font-size:17px;font-weight:500;color:var(--mu)}
+.rule{margin-top:calc(var(--u)*5);border-top:3px solid var(--ink)}
+.intro{margin-top:calc(var(--u)*3);font-size:16px;color:var(--mu)}
+/* 문항 */
+.q{border:0;margin-top:calc(var(--u)*6)}
+legend{display:flex;gap:calc(var(--u)*1.5);font-weight:800;font-size:20px;line-height:1.35;letter-spacing:-.3px;padding:0}
+legend .n{font-size:15px;font-weight:700;line-height:28px;flex:none;min-width:24px}
+.opt{font-size:14px;font-weight:600;color:var(--mu);margin-left:var(--u)}
+.help{margin-top:var(--u);font-size:15px;color:var(--mu);padding-left:calc(var(--u)*4.5)}
+.opts,.tx,.grid,.sessions{margin-top:calc(var(--u)*2)}
+.o{display:flex;align-items:flex-start;gap:calc(var(--u)*1.5);padding:calc(var(--u)*1.5) 0;border-top:1px solid rgba(22,22,22,.18);cursor:pointer;font-weight:500}
+.o:last-child{border-bottom:1px solid rgba(22,22,22,.18)}
+.o input[type=checkbox],.o input[type=radio],.gc input,.sess input{position:absolute;opacity:0;pointer-events:none}
+.o i{flex:none;width:24px;height:24px;border:2px solid var(--ink);margin-top:1px;position:relative;background:rgba(255,255,255,.35)}
+.o input[type=radio]+i{border-radius:50%}
+.o input:checked+i{background:var(--ink)}
+.o input[type=checkbox]:checked+i:after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg);transition:border-color .6s}
+.o input[type=radio]:checked+i{background:transparent}
+.o input[type=radio]:checked+i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.o input:focus-visible+i,.gc input:focus-visible+i{outline:3px solid var(--ink);outline-offset:3px}
+.other{flex-wrap:wrap}
+.ot{flex:1 1 160px;min-width:0;font:inherit;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 0 2px;color:var(--ink);outline:none}
+.tx{display:block;width:100%;font:inherit;font-weight:500;color:var(--ink);background:rgba(255,255,255,.35);border:2px solid var(--ink);border-radius:0;padding:calc(var(--u)*1.5) calc(var(--u)*2);outline:none;-webkit-appearance:none}
+.tx:focus{background:rgba(255,255,255,.6)}
+.tx:focus-visible,.ot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+textarea.tx{resize:vertical}
+.field{margin-top:calc(var(--u)*2)}
+.field label{display:block;font-size:15px;font-weight:700;margin-bottom:var(--u)}
+.field .opt{margin-left:4px}
+.fhelp{margin:-4px 0 var(--u);font-size:14px;color:var(--mu)}
+/* 요금제 표 */
+.grid{border-top:1px solid rgba(22,22,22,.18)}
+.gr{display:grid;grid-template-columns:88px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(22,22,22,.18);min-height:56px}
+.gh{min-height:48px;font-size:13px;font-weight:700;color:var(--mu);text-align:center;line-height:1.25}
+.rn{font-weight:700}
+.gc{display:flex;justify-content:center;align-items:center;height:56px;cursor:pointer}
+.gc i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;position:relative;background:rgba(255,255,255,.35)}
+.gc input:checked+i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.gc em{display:none}
+/* 회차 카드 */
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
+.sess{display:flex;flex-direction:column;padding:calc(var(--u)*2.5);border:2px solid var(--ink);cursor:pointer;background:rgba(255,255,255,.35);position:relative;transition:background-color .3s}
+.sess .chip{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink)}
+.sn{margin-top:calc(var(--u)*2);font-size:14px;font-weight:700}
+.sd{margin-top:var(--u);font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.3px}
+.sx{margin-top:var(--u);font-size:14px;font-weight:700}
+.sp{margin-top:calc(var(--u)*2);font-size:16px;font-weight:800}
+.sa{margin-top:4px;font-size:14px;color:var(--mu)}
+.sess.on{background:var(--ink);color:var(--bg)}
+.sess.on .sa{color:var(--bg);opacity:.8}
+.sess:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.err{display:none;margin-top:var(--u);font-size:14px;font-weight:700}
+.q.bad .err{display:block}
+.q.bad legend{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* 처음엔 회차만 보임 */
+.rest{display:none}
+body.picked .rest{display:block;animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.box{margin-top:calc(var(--u)*7);border-top:3px solid var(--ink);padding-top:calc(var(--u)*3)}
+.box h3{font-size:18px;font-weight:800}
+.box dl{margin-top:calc(var(--u)*2);display:grid;grid-template-columns:88px 1fr;row-gap:var(--u);font-size:16px}
+.box dt{font-weight:700;color:var(--mu);font-size:14px;line-height:24px}
+.box dd{font-weight:500}
+.box b{font-weight:800}
+.note{margin-top:calc(var(--u)*2);font-size:15px;color:var(--mu)}
+.copy{margin-left:var(--u);font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer;vertical-align:middle}
+.submit{margin-top:calc(var(--u)*5);width:100%;font:inherit;font-size:18px;font-weight:800;color:var(--bg);background:var(--ink);border:0;padding:calc(var(--u)*2.5);cursor:pointer;transition:color .6s}
+.submit:disabled{opacity:.5;cursor:wait}
+.formerr{margin-top:calc(var(--u)*2);font-weight:700;display:none}
+.wrap a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none}
+body.sent .done{display:block;animation:up .5s ease}
+body.sent form,body.sent .intro{display:none}
+.done .big{margin-top:calc(var(--u)*5);font-size:28px;font-weight:800;line-height:1.25;letter-spacing:-.5px}
+.done p{margin-top:calc(var(--u)*2);color:var(--mu)}
+.ft{margin-top:calc(var(--u)*10);border-top:1px solid var(--ink);padding-top:calc(var(--u)*1.5);display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*3);justify-content:space-between;font-size:13px;font-weight:500;line-height:1.4}
+@media (max-width:560px){
+ .wrap{padding:calc(var(--u)*4) calc(var(--u)*2.5) calc(var(--u)*8)}
+ .hero{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*3)}
+ .hero svg{width:104px}
+ .t{font-size:28px}
+ .sessions{grid-template-columns:1fr}
+ .gr{grid-template-columns:72px repeat(4,1fr)}
+ .gh{font-size:12px}
+ legend{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span id="tag">{{TAG}}</span><span>{{IG_LINK}}</span></div>
+ <div class="hero">{{HERO}}
+  <div><div class="t">{{TITLE_HTML}}</div>
+  <div class="s">{{SUBTITLE}}</div></div>
+ </div>
+ <div class="rule"></div>
+ <p class="intro">{{INTRO}}</p>
+
+ <form id="f" novalidate>
+  <fieldset class="q" data-key="session" data-type="radio" data-req="1">
+   <legend><span class="n">01</span>{{SESSION_QUESTION}}</legend>
+   <div class="sessions">{{CARDS}}</div>
+   <p class="err" role="alert"></p>
+  </fieldset>
+
+  <div class="rest">
+   <fieldset class="q" data-key="who" data-type="who">
+    <legend><span class="n">02</span>이름과 인스타그램 아이디를 알려 주세요.</legend>
+    <div class="field"><label for="name">이름</label><input class="tx" id="name" name="name" autocomplete="name"></div>
+    <div class="field"><label for="insta">인스타그램 아이디 <span class="opt">선택</span></label><p class="fhelp" id="insta-help">있는 경우에만 적어 주세요.</p><input class="tx" id="insta" name="insta" placeholder="예: @{{HANDLE}}" autocomplete="off" autocapitalize="off" aria-describedby="insta-help"></div>
+    <p class="err" role="alert"></p>
+   </fieldset>
+   {{QS}}
+
+   {{NOTICE}}
+   <div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+   <button class="submit" type="submit">제출하기</button>
+   <p class="formerr" role="alert"></p>
+  </div>
+ </form>
+
+ <div class="done">
+  <div class="big">{{DONE_HTML}}</div>
+  <p class="note">답변을 고치고 싶으시면 인스타그램 {{IG_LINK}}로 DM 주세요.</p>
+  <div id="donebox"></div>
+ </div>
+
+ <div class="ft"><span>© {{YEAR}} {{OWNER}}</span><span>문의 <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> · 인스타그램 {{IG_LINK}}</span></div>
+</div>
+<script src="config.js"></script>
+<script>
+// 응답을 받을 Apps Script 웹 앱 주소는 config.js에 있습니다
+const ENDPOINT = window.SURVEY_ENDPOINT;
+
+const f = document.getElementById('f');
+const body = document.body;
+const theme = document.querySelector('meta[name=theme-color]');
+
+// 회차를 고르면 화면 색이 바뀝니다
+f.querySelectorAll('.sess input').forEach(inp => inp.addEventListener('change', () => {
+  f.querySelectorAll('.sess').forEach(s => s.classList.toggle('on', s.contains(inp)));
+  const card = inp.closest('.sess');
+  document.documentElement.style.setProperty('--bg', card.dataset.color);
+  theme.content = card.dataset.color;
+  document.getElementById('tag').textContent = '오픈 워크숍 ' + card.dataset.id + ' · ' + card.dataset.area;
+  body.classList.add('picked');
+  clearBad(inp.closest('.q'));
+}));
+
+// 기타 칸에 글을 쓰면 기타가 자동으로 체크됩니다
+f.querySelectorAll('.ot').forEach(t => t.addEventListener('input', () => {
+  const box = t.parentElement.querySelector('input[value="__other"]');
+  if (t.value.trim()) box.checked = true;
+}));
+
+// 2개까지만
+f.querySelectorAll('.q[data-max]').forEach(q => {
+  const max = +q.dataset.max;
+  q.addEventListener('change', e => {
+    const on = q.querySelectorAll('input[type=checkbox]:checked');
+    if (on.length > max) { e.target.checked = false; showBad(q, max + '개까지만 고를 수 있어요.'); }
+    else clearBad(q);
+  });
+});
+f.addEventListener('change', e => { const q = e.target.closest('.q'); if (q && !q.dataset.max) clearBad(q); });
+f.addEventListener('input', e => { const q = e.target.closest('.q'); if (q) clearBad(q); });
+
+function showBad(q, msg) { q.classList.add('bad'); q.querySelector('.err').textContent = msg; }
+function clearBad(q) { q.classList.remove('bad'); }
+
+function vals(q) {
+  const key = q.dataset.key;
+  return [...q.querySelectorAll('input[name="' + key + '"]:checked')].map(i => {
+    if (i.value !== '__other') return i.value;
+    const t = q.querySelector('.ot').value.trim();
+    return t ? '기타: ' + t : '';
+  }).filter(Boolean);
+}
+
+function collect() {
+  const d = {}; let firstBad = null;
+  const bad = (q, m) => { showBad(q, m); firstBad = firstBad || q; };
+  f.querySelectorAll('.q').forEach(q => {
+    const k = q.dataset.key, t = q.dataset.type, req = q.dataset.req;
+    if (t === 'who') {
+      d.name = document.getElementById('name').value.trim(); d.insta = document.getElementById('insta').value.trim();
+      if (!d.name) bad(q, '이름을 적어 주세요.');
+    } else if (t === 'grid') {
+      const rows = [...q.querySelectorAll('.gr[data-row]')];
+      rows.forEach(r => { const c = r.querySelector('input:checked'); d['plan_' + r.dataset.row] = c ? c.value : ''; });
+      if (rows.some(r => !r.querySelector('input:checked'))) bad(q, 'AI마다 하나씩 골라 주세요.');
+    } else if (t === 'text' || t === 'para') {
+      d[k] = q.querySelector('.tx').value.trim();
+      if (req && !d[k]) bad(q, '답을 적어 주세요.');
+    } else {
+      const v = vals(q);
+      const otherOn = q.querySelector('input[value="__other"]:checked');
+      if (otherOn && !q.querySelector('.ot').value.trim()) { bad(q, '기타 내용을 적어 주세요.'); }
+      d[k] = t === 'radio' ? (v[0] || '') : v.join(', ');
+      if (req && !v.length && !otherOn) bad(q, '하나 이상 골라 주세요.');
+    }
+  });
+  d.website = f.querySelector('[name=website]').value;
+  return { d, firstBad };
+}
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const { d, firstBad } = collect();
+  if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const btn = f.querySelector('.submit'), fe = f.querySelector('.formerr');
+  btn.disabled = true; btn.textContent = '보내는 중…'; fe.style.display = 'none';
+  try {
+    // text/plain으로 보내야 브라우저가 사전 요청(CORS preflight) 없이 바로 보냅니다
+    const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'fail');
+    const nb = f.querySelector('.box'); if (nb) document.getElementById('donebox').innerHTML = nb.outerHTML;
+    bindCopy(document.getElementById('donebox'));
+    body.classList.add('sent');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    fe.innerHTML = '보내지 못했어요. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 인스타그램 {{IG_LINK_JS}}로 DM 주세요.';
+    fe.style.display = 'block';
+    btn.disabled = false; btn.textContent = '제출하기';
+  }
+});
+
+function bindCopy(root) {
+  root.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; setTimeout(() => b.textContent = '복사', 1500); }
+    catch (e) { b.textContent = '계좌번호를 길게 눌러 복사해 주세요'; }
+  });
+}
+bindCopy(document);
+</script>
+</body>
+</html>
