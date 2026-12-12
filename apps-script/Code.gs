@@ -27,7 +27,7 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     if (d.website) return out({ ok: true }); // 스팸 봇이 숨은 칸을 채운 경우: 저장하지 않음
-    if (!d.session || !d.name || !d.insta) return out({ ok: false, error: 'missing' });
+    if (!d.session || !d.name) return out({ ok: false, error: 'missing' });
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
