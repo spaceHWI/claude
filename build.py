@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""survey.json + template.html → index.html, 그리고 apps-script/Code.gs 의 시트 설정·열 목록을 맞춥니다.
-사용: python3 build.py   (같은 폴더에서)"""
-import json, re, os
+"""survey.json(맨 위 폴더)과 하위 폴더의 survey.json 들 + template.html → 폴더마다 index.html.
+apps-script/Code.gs 의 시트 ID와 폼별 탭·열 목록(FORMS)도 맞춥니다.
+사용: python3 build.py"""
+import json, re, os, glob
 D = os.path.dirname(os.path.abspath(__file__))
-c = json.load(open(os.path.join(D, 'survey.json'), encoding='utf-8'))
 
 def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;')
 
@@ -27,42 +27,51 @@ def qhtml(n, q):
     elif typ == 'para': h += f'<textarea class="tx" name="{key}" rows="4" aria-labelledby="q-{key}"></textarea>'
     return h + '<p class="err" role="alert"></p></fieldset>'
 
-for q in c['questions']:
-    if q['type'] == 'grid' and q['key'] != 'plan':
-        raise SystemExit('grid 문항의 key 는 지금 "plan" 하나만 지원해요.')
+def build(c, outdir, root):
+    for q in c['questions']:
+        if q['type'] == 'grid' and q['key'] != 'plan':
+            raise SystemExit('grid 문항의 key 는 지금 "plan" 하나만 지원해요.')
 
-cards = ''.join(f'''<label class="sess" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}">
-<input type="radio" name="session" value="{esc(s["value"])}"><span class="chip" style="background:{s["color"]}"></span>
-<span class="sn">{esc(c["tag"])} {s["id"]} · {s["area"]}</span><span class="sd">{s["date"]}<br>{s["time"]}</span>''' + (f'<span class="sx">{s["note"]}</span>' if s.get('note') else '') + f'''
-<span class="sp">{s["place"]}</span><span class="sa">{s["address"]}</span></label>''' for s in c['sessions'])
+    cards = ''.join(f'''<label class="sess" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}">
+    <input type="radio" name="session" value="{esc(s["value"])}"><span class="chip" style="background:{s["color"]}"></span>
+    <span class="sn">{esc(c["tag"])} {s["id"]} · {s["area"]}</span><span class="sd">{s["date"]}{'<br>' + s['time'] if s.get('time') else ''}</span>''' + (f'<span class="sx">{s["note"]}</span>' if s.get('note') else '') + f'''
+    <span class="sp">{s["place"]}</span><span class="sa">{s["address"]}</span></label>''' for s in c['sessions'])
 
-n = c.get('notice')
-notice = '' if not n else ('<div class="box"><h3>' + n['title'] + '</h3>' + (f'<p class="note">{n["note"]}</p>' if n.get('note') else '') +
-          '<dl>' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in n['rows']) + '</dl></div>')
+    def box(n, sid):
+        return (f'<div class="box" data-s="{sid}">' + '<h3>' + n['title'] + '</h3>' + (f'<p class="note">{n["note"]}</p>' if n.get('note') else '') +
+                '<dl>' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in n['rows']) + '</dl></div>')
+    notice = (box(c['notice'], 'default') if c.get('notice') else '') + ''.join(box(s['notice'], s['id']) for s in c['sessions'] if s.get('notice'))
+    h = c['handle']
+    ig = f'<a class="ig" href="https://www.instagram.com/{h}/" target="_blank" rel="noopener">@{h}</a>'
+    hero = open(os.path.join(D, c['hero_svg']), encoding='utf-8').read().strip() if c.get('hero_svg') else ''
+    V = {'FORM_ID': c['form_id'], 'ROOT': root, 'PAGE_TITLE': esc(c['page_title']), 'DESCRIPTION': esc(c['description']), 'BASE_BG': c['base_bg'], 'URL': c['url'],
+         'TAG': esc(c['tag']), 'IG_LINK': ig, 'IG_LINK_JS': ig.replace("'", "\\'"), 'HANDLE': h, 'TITLE_HTML': c['title_html'],
+         'SUBTITLE': esc(c['subtitle']), 'INTRO': esc(c['intro']), 'SESSION_QUESTION': esc(c['session_question']),
+         'HERO': hero, 'CARDS': cards, 'QS': ''.join(qhtml(i + 3, q) for i, q in enumerate(c['questions'])),
+         'NOTICE': notice, 'DONE_HTML': c['done_html'], 'YEAR': str(c['year']), 'OWNER': esc(c['owner']), 'EMAIL': c['email']}
+    t = open(os.path.join(D, 'template.html'), encoding='utf-8').read()
+    t = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: V[m.group(1)], t)
+    t = '\n'.join(l.strip() for l in t.split('\n') if l.strip()) + '\n'
+    open(os.path.join(outdir, 'index.html'), 'w', encoding='utf-8').write(t)
+    return len(t)
 
-h = c['handle']
-ig = f'<a class="ig" href="https://www.instagram.com/{h}/" target="_blank" rel="noopener">@{h}</a>'
-hero = open(os.path.join(D, c['hero_svg']), encoding='utf-8').read().strip() if c.get('hero_svg') else ''
-V = {'PAGE_TITLE': esc(c['page_title']), 'DESCRIPTION': esc(c['description']), 'BASE_BG': c['base_bg'], 'URL': c['url'],
-     'TAG': esc(c['tag']), 'IG_LINK': ig, 'IG_LINK_JS': ig.replace("'", "\\'"), 'HANDLE': h, 'TITLE_HTML': c['title_html'],
-     'SUBTITLE': esc(c['subtitle']), 'INTRO': esc(c['intro']), 'SESSION_QUESTION': esc(c['session_question']),
-     'HERO': hero, 'CARDS': cards, 'QS': ''.join(qhtml(i + 3, q) for i, q in enumerate(c['questions'])),
-     'NOTICE': notice, 'DONE_HTML': c['done_html'], 'YEAR': str(c['year']), 'OWNER': esc(c['owner']), 'EMAIL': c['email']}
-t = open(os.path.join(D, 'template.html'), encoding='utf-8').read()
-t = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: V[m.group(1)], t)
-t = '\n'.join(l.strip() for l in t.split('\n') if l.strip()) + '\n'
-open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(t)
+def columns(c):
+    cols = [('session', c['session_question']), ('name', '이름'), ('insta', '인스타그램 아이디')]
+    for q in c['questions']:
+        if q['type'] == 'grid': cols += [(f'plan_{r}', f'{q["title"]} [{r}]') for r in q['rows']]
+        else: cols.append((q['key'], q['title']))
+    return cols
 
-# Apps Script: 시트 ID·탭·열 목록을 survey.json 과 맞춤
-cols = [('session', c['session_question']), ('name', '이름'), ('insta', '인스타그램 아이디')]
-for q in c['questions']:
-    if q['type'] == 'grid': cols += [(f'plan_{r}', f'{q["title"]} [{r}]') for r in q['rows']]
-    else: cols.append((q['key'], q['title']))
-js = lambda s: "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
-colsjs = 'var COLS = [\n' + ',\n'.join(f'  [{js(k)}, {js(v)}]' for k, v in cols) + '\n];'
+js = lambda s: "'" + str(s).replace('\\', '\\\\').replace("'", "\\'") + "'"
+main = json.load(open(os.path.join(D, 'survey.json'), encoding='utf-8'))
+configs = [(main, D, '')] + [(json.load(open(p, encoding='utf-8')), os.path.dirname(p), '../') for p in sorted(glob.glob(os.path.join(D, '*', 'survey.json')))]
+forms = []
+for c, outdir, root in configs:
+    print(os.path.relpath(outdir, D) + '/index.html', build(c, outdir, root), 'bytes')
+    cols = columns(c)
+    forms.append(f"  {js(c['form_id'])}: {{ tab: {js(c['sheet_tab'])}, cols: [\n" + ',\n'.join(f'    [{js(k)}, {js(v)}]' for k, v in cols) + '\n  ] }')
 p = os.path.join(D, 'apps-script', 'Code.gs'); g = open(p, encoding='utf-8').read()
-g = re.sub(r"var SHEET_ID = '.*?';", f"var SHEET_ID = '{c['sheet_id']}';", g)
-g = re.sub(r"var TAB = '.*?';", f"var TAB = {js(c['sheet_tab'])};", g)
-g = re.sub(r'var COLS = \[.*?\n\];', lambda m: colsjs, g, flags=re.S)
+g = re.sub(r"var SHEET_ID = '.*?';", f"var SHEET_ID = '{main['sheet_id']}';", g)
+g = re.sub(r'var FORMS = \{.*?\n\};', lambda m: 'var FORMS = {\n' + ',\n'.join(forms) + '\n};', g, flags=re.S)
 open(p, 'w', encoding='utf-8').write(g)
-print('index.html', len(t), 'bytes · Code.gs 열', len(cols) + 1, '개')
+print('Code.gs 폼', len(forms), '개')
