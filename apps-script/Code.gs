@@ -19,7 +19,9 @@ var FORMS = {
     ['learn', '가장 배우고 싶은 것을 2개까지 골라 주세요.'],
     ['make', 'AI를 활용해 어떤 콘텐츠를 만들고 싶으세요?'],
     ['prep', '사전 준비물 체크리스트'],
-    ['focus', '워크숍에서 중점적으로 배우고 싶은 AI 활용법이 있다면 남겨 주세요.']
+    ['focus', '워크숍에서 중점적으로 배우고 싶은 AI 활용법이 있다면 남겨 주세요.'],
+    ['online_when', '온라인 세션에 참여할 수 있는 요일과 시간대를 모두 골라 주세요.'],
+    ['online_dates', '특히 좋은 날짜나 안 되는 날짜가 있으면 적어 주세요.']
   ] }
 };
 
@@ -34,10 +36,17 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       var sh = tab_(F);
-      var row = [new Date()].concat(F.cols.map(function (c) {
+      // 머리글 이름으로 칸을 찾아 넣어요. 시트에 직접 만든 열(예: 입금여부)은 비워 두고, 없는 머리글은 맨 끝에 새로 만들어요.
+      var head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(String);
+      var row = head.map(function () { return ''; });
+      row[0] = new Date();
+      F.cols.forEach(function (c) {
         var v = String(d[c[0]] == null ? '' : d[c[0]]).slice(0, 2000);
-        return /^[=+\-@]/.test(v) ? "'" + v : v; // 수식으로 실행되지 않게
-      }));
+        if (/^[=+\-@]/.test(v)) v = "'" + v; // 수식으로 실행되지 않게
+        var i = head.indexOf(c[1]);
+        if (i < 0) { i = head.length; head.push(c[1]); row.push(''); sh.getRange(1, i + 1).setValue(c[1]).setFontWeight('bold'); }
+        row[i] = v;
+      });
       sh.appendRow(row);
     } finally { lock.releaseLock(); }
     return out({ ok: true });

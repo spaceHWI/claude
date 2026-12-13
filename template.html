@@ -64,6 +64,11 @@ textarea.tx{resize:vertical}
 .rn{font-weight:700}
 .gc{display:flex;justify-content:center;align-items:center;height:56px;cursor:pointer}
 .gc i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;position:relative;background:rgba(255,255,255,.35)}
+.cg .gr{grid-template-columns:88px repeat(var(--cols),1fr)}
+.cg .gc i{border-radius:0}
+.cg .gc input:checked+i{background:var(--ink)}
+.cg .gc input:checked+i:after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg);border-radius:0;inset:auto;background:none}
+.q[hidden]{display:none}
 .gc input:checked+i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
 .gc em{display:none}
 /* 회차 카드 */
@@ -178,6 +183,8 @@ f.querySelectorAll('.sess input').forEach(inp => inp.addEventListener('change', 
 const boxes = [...f.querySelectorAll('.box[data-s]')];
 const own = boxes.some(b => b.dataset.s === card.dataset.id);
 boxes.forEach(b => b.hidden = own ? b.dataset.s !== card.dataset.id : b.dataset.s !== 'default');
+// 그 회차에만 묻는 문항(data-only)
+f.querySelectorAll('.q[data-only]').forEach(q => q.hidden = !q.dataset.only.split(',').includes(card.dataset.id));
 body.classList.add('picked');
   clearBad(inp.closest('.q'));
 }));
@@ -217,6 +224,7 @@ function collect() {
   const bad = (q, m) => { showBad(q, m); firstBad = firstBad || q; };
   f.querySelectorAll('.q').forEach(q => {
     const k = q.dataset.key, t = q.dataset.type, req = q.dataset.req;
+    if (q.hidden) { if (t !== 'grid' && t !== 'who') d[k] = ''; return; }
     if (t === 'who') {
       d.name = document.getElementById('name').value.trim(); d.insta = document.getElementById('insta').value.trim();
       if (!d.name) bad(q, '이름을 적어 주세요.');
@@ -224,6 +232,9 @@ function collect() {
       const rows = [...q.querySelectorAll('.gr[data-row]')];
       rows.forEach(r => { const c = r.querySelector('input:checked'); d['plan_' + r.dataset.row] = c ? c.value : ''; });
       if (rows.some(r => !r.querySelector('input:checked'))) bad(q, 'AI마다 하나씩 골라 주세요.');
+    } else if (t === 'checkgrid') {
+      d[k] = [...q.querySelectorAll('input:checked')].map(i => i.value).join(', ');
+      if (req && !d[k]) bad(q, '가능한 칸을 하나 이상 골라 주세요.');
     } else if (t === 'text' || t === 'para') {
       d[k] = q.querySelector('.tx').value.trim();
       if (req && !d[k]) bad(q, '답을 적어 주세요.');

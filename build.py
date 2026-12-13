@@ -9,7 +9,7 @@ def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('"'
 
 def qhtml(n, q):
     key, typ, req = q['key'], q['type'], q.get('required', False)
-    h = f'<fieldset class="q" data-key="{key}" data-type="{typ}"' + (' data-req="1"' if req else '') + (f' data-max="{q["max"]}"' if q.get('max') else '') + '>'
+    h = f'<fieldset class="q" data-key="{key}" data-type="{typ}"' + (f' data-only="{q["only"]}" hidden' if q.get('only') else '') + (' data-req="1"' if req else '') + (f' data-max="{q["max"]}"' if q.get('max') else '') + '>'
     h += f'<legend id="q-{key}"><span class="n">{n:02d}</span>{esc(q["title"])}' + ('' if req else ' <span class="opt">선택</span>') + '</legend>'
     if q.get('help'): h += f'<p class="help">{esc(q["help"])}</p>'
     ch = q.get('choices', [])
@@ -23,7 +23,12 @@ def qhtml(n, q):
         for r in q['rows']:
             h += f'<div class="gr" data-row="{r}"><span class="rn">{r}</span>' + ''.join(f'<label class="gc"><input type="radio" name="plan_{r}" value="{esc(x)}" aria-label="{r} {esc(x)}"><i></i><em>{esc(x)}</em></label>' for x in ch) + '</div>'
         h += '</div>'
-    elif typ == 'text': h += f'<input type="text" class="tx" name="{key}" autocomplete="off" aria-labelledby="q-{key}">'
+    elif typ == 'checkgrid':  # 칸마다 체크(예: 평일·주말 × 오전·오후·저녁), 값은 "평일 저녁, 주말 오후"
+        h += f'<div class="grid cg" style="--cols:{len(ch)}"><div class="gr gh"><span></span>' + ''.join(f'<span>{esc(x).replace("(", "<br>").rstrip(")")}</span>' for x in ch) + '</div>'
+        for r in q['rows']:
+            h += f'<div class="gr"><span class="rn">{esc(r)}</span>' + ''.join(f'<label class="gc"><input type="checkbox" name="{key}" value="{esc(r)} {esc(x.split("(")[0].strip())}" aria-label="{esc(r)} {esc(x)}"><i></i></label>' for x in ch) + '</div>'
+        h += '</div>'
+    elif typ == 'text': h += f'<input type="text" class="tx" name="{key}" autocomplete="off" aria-labelledby="q-{key}"' + (f' placeholder="{esc(q["placeholder"])}"' if q.get('placeholder') else '') + '>'
     elif typ == 'para': h += f'<textarea class="tx" name="{key}" rows="4" aria-labelledby="q-{key}"></textarea>'
     return h + '<p class="err" role="alert"></p></fieldset>'
 
