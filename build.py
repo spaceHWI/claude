@@ -37,10 +37,18 @@ def build(c, outdir, root):
         if q['type'] == 'grid' and q['key'] != 'plan':
             raise SystemExit('grid 문항의 key 는 지금 "plan" 하나만 지원해요.')
 
-    cards = ''.join(f'''<label class="sess" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}">
+    def seats(s):  # 신청 인원 / 정원. count 없으면 표시 안 함, capacity 없으면 인원만
+        if 'count' not in s: return ''
+        n, cap = s['count'], s.get('capacity')
+        if not cap: return f'<span class="seat">신청 {n}명 · 정원 없음</span>'
+        full = n >= cap
+        dots = ''.join(f'<b{" class=f" if i < n else ""}></b>' for i in range(cap))
+        return (f'<span class="seat">{"<em>마감</em> " if full else ""}{n} / {cap}명' + ('' if full else f' · {cap - n}자리 남음') +
+                f'</span><span class="dots" role="img" aria-label="정원 {cap}명 중 {n}명 신청">{dots}</span>')
+    cards = ''.join(f'''<label class="sess{' full' if s.get('capacity') and s.get('count', 0) >= s['capacity'] else ''}" style="--c:{s["color"]}" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}">
     <input type="radio" name="session" value="{esc(s["value"])}"><span class="chip" style="background:{s["color"]}"></span>
     <span class="sn">{esc(c["tag"])} {s["id"]} · {s["area"]}</span><span class="sd">{s["date"]}{'<br>' + s['time'] if s.get('time') else ''}</span>''' + (f'<span class="sx">{s["note"]}</span>' if s.get('note') else '') + f'''
-    <span class="sp">{s["place"]}</span><span class="sa">{s["address"]}</span></label>''' for s in c['sessions'])
+    <span class="sp">{s["place"]}</span><span class="sa">{s["address"]}</span>{seats(s)}</label>''' for s in c['sessions'])
 
     def box(n, sid):
         return (f'<div class="box" data-s="{sid}">' + '<h3>' + n['title'] + '</h3>' + (f'<p class="note">{n["note"]}</p>' if n.get('note') else '') +

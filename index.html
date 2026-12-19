@@ -7,6 +7,9 @@
 <meta name="description" content="오픈 워크숍 사전 설문 · 01 제주시 12/20(일) · 02 사계 12/23(수) · 03 서귀포 1/4(월) · 04 온라인">
 <meta property="og:title" content="[사전 설문] 클로드에게 영혼을 불어넣는 방법">
 <meta property="og:description" content="오픈 워크숍 사전 설문 · 01 제주시 12/20(일) · 02 사계 12/23(수) · 03 서귀포 1/4(월) · 04 온라인">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#eeece8">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spacehwi.github.io/claude/">
@@ -83,6 +86,14 @@ textarea.tx{resize:vertical}
 .sess.on{background:var(--ink);color:var(--bg)}
 .sess.on .sa{color:var(--bg);opacity:.8}
 .sess:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+/* 신청 인원: 점 = 정원, 채운 점 = 신청, 색은 회차 색(--c) */
+.seat{margin-top:auto;padding-top:calc(var(--u)*2);font-size:13px;font-weight:700}
+.seat em{font-style:normal;display:inline-block;background:var(--c);color:var(--ink);padding:1px 7px;margin-right:4px;font-weight:800}
+.dots{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;max-width:180px}
+.dots b{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c)}
+.dots b.f{background:var(--c)}
+.sess.full{opacity:.62}
+.sess.full.on{opacity:1}
 .err{display:none;margin-top:var(--u);font-size:14px;font-weight:700}
 .q.bad .err{display:block}
 .q.bad legend{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -138,19 +149,19 @@ legend{font-size:18px}
 <form id="f" novalidate>
 <fieldset class="q" data-key="session" data-type="radio" data-req="1">
 <legend><span class="n">01</span>어느 세션을 신청하셨나요?</legend>
-<div class="sessions"><label class="sess" data-id="01" data-color="#ff9466" data-area="제주시">
+<div class="sessions"><label class="sess full" style="--c:#ff9466" data-id="01" data-color="#ff9466" data-area="제주시">
 <input type="radio" name="session" value="01 제주시 세션 · 12/20(일) 14:00~17:00 · 이루다 잉글리시"><span class="chip" style="background:#ff9466"></span>
 <span class="sn">오픈 워크숍 01 · 제주시</span><span class="sd">12월 20일 일요일<br>오후 2–5시</span><span class="sx">자유 참석 · 개념 강의 오후 2시 시작</span>
-<span class="sp">이루다 잉글리시</span><span class="sa">제주시 구남동1길 48, 황금손가락 3층</span></label><label class="sess" data-id="02" data-color="#ffa31a" data-area="사계">
+<span class="sp">이루다 잉글리시</span><span class="sa">제주시 구남동1길 48, 황금손가락 3층</span><span class="seat"><em>마감</em> 15 / 15명</span><span class="dots" role="img" aria-label="정원 15명 중 15명 신청"><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b></span></label><label class="sess" style="--c:#ffa31a" data-id="02" data-color="#ffa31a" data-area="사계">
 <input type="radio" name="session" value="02 사계 세션 · 12/23(수) 17:00~20:00 · 오피스제주 사계점 1층 세미나실"><span class="chip" style="background:#ffa31a"></span>
 <span class="sn">오픈 워크숍 02 · 사계</span><span class="sd">12월 23일 수요일<br>오후 5–8시</span><span class="sx">자유 참석 · 개념 강의 오후 5시 시작</span>
-<span class="sp">오피스제주 사계점</span><span class="sa">서귀포시 안덕면 향교로 214, 1층 세미나실</span></label><label class="sess" data-id="03" data-color="#ff7b86" data-area="서귀포">
+<span class="sp">오피스제주 사계점</span><span class="sa">서귀포시 안덕면 향교로 214, 1층 세미나실</span><span class="seat">10 / 20명 · 10자리 남음</span><span class="dots" role="img" aria-label="정원 20명 중 10명 신청"><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></label><label class="sess" style="--c:#ff7b86" data-id="03" data-color="#ff7b86" data-area="서귀포">
 <input type="radio" name="session" value="03 서귀포 세션 · 1/4(월) 13:00~16:00 · 스톤 서귀포"><span class="chip" style="background:#ff7b86"></span>
 <span class="sn">오픈 워크숍 03 · 서귀포</span><span class="sd">1월 4일 월요일<br>오후 1–4시</span><span class="sx">자유 참석 · 개념 강의 오후 1시 시작</span>
-<span class="sp">스톤 서귀포</span><span class="sa">서귀포시 김정문화로 6, 서호맨션 상가동 102·103호</span></label><label class="sess" data-id="04" data-color="#8ec5ff" data-area="온라인">
+<span class="sp">스톤 서귀포</span><span class="sa">서귀포시 김정문화로 6, 서호맨션 상가동 102·103호</span><span class="seat">7 / 10명 · 3자리 남음</span><span class="dots" role="img" aria-label="정원 10명 중 7명 신청"><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b class=f></b><b></b><b></b><b></b></span></label><label class="sess" style="--c:#8ec5ff" data-id="04" data-color="#8ec5ff" data-area="온라인">
 <input type="radio" name="session" value="04 온라인 세션 · 일정 협의"><span class="chip" style="background:#8ec5ff"></span>
 <span class="sn">오픈 워크숍 04 · 온라인</span><span class="sd">일정은 서로 협의</span><span class="sx">아직 별도 요금 없음</span>
-<span class="sp">온라인</span><span class="sa">접속 방법은 따로 알려 드려요</span></label></div>
+<span class="sp">온라인</span><span class="sa">접속 방법은 따로 알려 드려요</span><span class="seat">신청 1명 · 정원 없음</span></label></div>
 <p class="err" role="alert"></p>
 </fieldset>
 <div class="rest">
