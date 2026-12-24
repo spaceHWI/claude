@@ -56,6 +56,8 @@ def build(c, outdir, root):
         return (f'<div class="box" data-s="{sid}">' + '<h3>' + n['title'] + '</h3>' + (f'<p class="note">{n["note"]}</p>' if n.get('note') else '') +
                 '<dl>' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in n['rows']) + '</dl></div>')
     notice = (box(c['notice'], 'default') if c.get('notice') else '') + ''.join(box(s['notice'], s['id']) for s in c['sessions'] if s.get('notice'))
+    m = c.get('more')
+    more = f'<p class="help"><a href="{esc(m["url"])}">{esc(m["text"])}</a></p>' if m else ''
     h = c['handle']
     ig = f'<a class="ig" href="https://www.instagram.com/{h}/" target="_blank" rel="noopener">@{h}</a>'
     hero = open(os.path.join(D, c['hero_svg']), encoding='utf-8').read().strip() if c.get('hero_svg') else ''
@@ -63,7 +65,7 @@ def build(c, outdir, root):
          'TAG': esc(c['tag']), 'IG_LINK': ig, 'IG_LINK_JS': ig.replace("'", "\\'"), 'HANDLE': h, 'TITLE_HTML': c['title_html'],
          'SUBTITLE': esc(c['subtitle']), 'INTRO': esc(c['intro']), 'SESSION_QUESTION': esc(c['session_question']),
          'HERO': hero, 'CARDS': cards, 'QS': ''.join(qhtml(i + 3, q) for i, q in enumerate(c['questions'])),
-         'NOTICE': notice, 'DONE_HTML': c['done_html'], 'YEAR': str(c['year']), 'OWNER': esc(c['owner']), 'EMAIL': c['email']}
+         'NOTICE': notice, 'MORE': more, 'DONE_HTML': c['done_html'], 'YEAR': str(c['year']), 'OWNER': esc(c['owner']), 'EMAIL': c['email']}
     t = open(os.path.join(D, 'template.html'), encoding='utf-8').read()
     t = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: V[m.group(1)], t)
     t = '\n'.join(l.strip() for l in t.split('\n') if l.strip()) + '\n'
@@ -80,11 +82,14 @@ def columns(c):
 js = lambda s: "'" + str(s).replace('\\', '\\\\').replace("'", "\\'") + "'"
 main = json.load(open(os.path.join(D, 'survey.json'), encoding='utf-8'))
 configs = [(main, D, '')] + [(json.load(open(p, encoding='utf-8')), os.path.dirname(p), '../') for p in sorted(glob.glob(os.path.join(D, '*', 'survey.json')))]
-forms = []
+forms, merged = [], {}  # form_id 가 같은 폼은 같은 탭에 쌓이므로 열을 합침
 for c, outdir, root in configs:
     print(os.path.relpath(outdir, D) + '/index.html', build(c, outdir, root), 'bytes')
-    cols = columns(c)
-    forms.append(f"  {js(c['form_id'])}: {{ tab: {js(c['sheet_tab'])}, cols: [\n" + ',\n'.join(f'    [{js(k)}, {js(v)}]' for k, v in cols) + '\n  ] }')
+    tab, cols = merged.setdefault(c['form_id'], (c['sheet_tab'], []))
+    if tab != c['sheet_tab']: raise SystemExit('form_id 가 같으면 sheet_tab 도 같아야 해요.')
+    cols += [x for x in columns(c) if x[0] not in [k for k, _ in cols]]
+for fid, (tab, cols) in merged.items():
+    forms.append(f"  {js(fid)}: {{ tab: {js(tab)}, cols: [\n" + ',\n'.join(f'    [{js(k)}, {js(v)}]' for k, v in cols) + '\n  ] }')
 p = os.path.join(D, 'apps-script', 'Code.gs'); g = open(p, encoding='utf-8').read()
 g = re.sub(r"var SHEET_ID = '.*?';", f"var SHEET_ID = '{main['sheet_id']}';", g)
 g = re.sub(r'var FORMS = \{.*?\n\};', lambda m: 'var FORMS = {\n' + ',\n'.join(forms) + '\n};', g, flags=re.S)

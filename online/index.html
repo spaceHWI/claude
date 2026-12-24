@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[사전 설문] 1월 온라인 세션 · 클로드에게 영혼을 불어넣는 방법</title>
+<meta name="description" content="1월 온라인 세션 사전 설문 · 세션이 열리면 가장 먼저 알려드릴게요.">
+<meta property="og:title" content="[사전 설문] 1월 온라인 세션 · 클로드에게 영혼을 불어넣는 방법">
+<meta property="og:description" content="1월 온라인 세션 사전 설문 · 세션이 열리면 가장 먼저 알려드릴게요.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#eeece8">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spacehwi.github.io/claude/online/">
+<meta property="og:image" content="https://spacehwi.github.io/claude/online/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 8px 단위 여백. 글자·선은 검정(#161616), 보조 글자는 #3b2a20 */
+:root{--bg:#eeece8;--ink:#161616;--mu:#3b2a20;--u:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .6s ease;font-size:17px;line-height:1.5;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:calc(var(--u)*5) calc(var(--u)*3) calc(var(--u)*10)}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px;line-height:1}
+.hero{margin-top:calc(var(--u)*5);display:flex;gap:calc(var(--u)*4);align-items:center}
+.hero svg{width:144px;height:auto;flex:none;color:var(--ink)}
+.t{font-weight:800;font-size:32px;line-height:1.15;letter-spacing:-.8px}
+.s{margin-top:calc(var(--u)*2);font-size:17px;font-weight:500;color:var(--mu)}
+.rule{margin-top:calc(var(--u)*5);border-top:3px solid var(--ink)}
+.intro{margin-top:calc(var(--u)*3);font-size:16px;color:var(--mu)}
+/* 문항 */
+.q{border:0;margin-top:calc(var(--u)*6)}
+legend{display:flex;gap:calc(var(--u)*1.5);font-weight:800;font-size:20px;line-height:1.35;letter-spacing:-.3px;padding:0}
+legend .n{font-size:15px;font-weight:700;line-height:28px;flex:none;min-width:24px}
+.opt{font-size:14px;font-weight:600;color:var(--mu);margin-left:var(--u)}
+.help{margin-top:var(--u);font-size:15px;color:var(--mu);padding-left:calc(var(--u)*4.5)}
+.opts,.tx,.grid,.sessions{margin-top:calc(var(--u)*2)}
+.o{display:flex;align-items:flex-start;gap:calc(var(--u)*1.5);padding:calc(var(--u)*1.5) 0;border-top:1px solid rgba(22,22,22,.18);cursor:pointer;font-weight:500}
+.o:last-child{border-bottom:1px solid rgba(22,22,22,.18)}
+.o input[type=checkbox],.o input[type=radio],.gc input,.sess input{position:absolute;opacity:0;pointer-events:none}
+.o i{flex:none;width:24px;height:24px;border:2px solid var(--ink);margin-top:1px;position:relative;background:rgba(255,255,255,.35)}
+.o input[type=radio]+i{border-radius:50%}
+.o input:checked+i{background:var(--ink)}
+.o input[type=checkbox]:checked+i:after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg);transition:border-color .6s}
+.o input[type=radio]:checked+i{background:transparent}
+.o input[type=radio]:checked+i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.o input:focus-visible+i,.gc input:focus-visible+i{outline:3px solid var(--ink);outline-offset:3px}
+.other{flex-wrap:wrap}
+.ot{flex:1 1 160px;min-width:0;font:inherit;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 0 2px;color:var(--ink);outline:none}
+.tx{display:block;width:100%;font:inherit;font-weight:500;color:var(--ink);background:rgba(255,255,255,.35);border:2px solid var(--ink);border-radius:0;padding:calc(var(--u)*1.5) calc(var(--u)*2);outline:none;-webkit-appearance:none}
+.tx:focus{background:rgba(255,255,255,.6)}
+.tx:focus-visible,.ot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+textarea.tx{resize:vertical}
+.field{margin-top:calc(var(--u)*2)}
+.field label{display:block;font-size:15px;font-weight:700;margin-bottom:var(--u)}
+.field .opt{margin-left:4px}
+.fhelp{margin:-4px 0 var(--u);font-size:14px;color:var(--mu)}
+/* 요금제 표 */
+.grid{border-top:1px solid rgba(22,22,22,.18)}
+.gr{display:grid;grid-template-columns:88px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(22,22,22,.18);min-height:56px}
+.gh{min-height:48px;font-size:13px;font-weight:700;color:var(--mu);text-align:center;line-height:1.25}
+.rn{font-weight:700}
+.gc{display:flex;justify-content:center;align-items:center;height:56px;cursor:pointer}
+.gc i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;position:relative;background:rgba(255,255,255,.35)}
+.cg .gr{grid-template-columns:88px repeat(var(--cols),1fr)}
+.cg .gc i{border-radius:0}
+.cg .gc input:checked+i{background:var(--ink)}
+.cg .gc input:checked+i:after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg);border-radius:0;inset:auto;background:none}
+.q[hidden]{display:none}
+.gc input:checked+i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.gc em{display:none}
+/* 회차 카드 */
+.sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:calc(var(--u)*2)}
+.sess{display:flex;flex-direction:column;padding:calc(var(--u)*2.5);border:2px solid var(--ink);cursor:pointer;background:rgba(255,255,255,.35);position:relative;transition:background-color .3s}
+.sess .chip{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink)}
+.sn{margin-top:calc(var(--u)*2);font-size:14px;font-weight:700}
+.sd{margin-top:var(--u);font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.3px}
+.sx{margin-top:var(--u);font-size:14px;font-weight:700}
+.sp{margin-top:calc(var(--u)*2);font-size:16px;font-weight:800}
+.sa{margin-top:4px;font-size:14px;color:var(--mu)}
+.sess.on{background:var(--ink);color:var(--bg)}
+.sess.on .sa{color:var(--bg);opacity:.8}
+.sess:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+/* 신청 인원: 점 = 정원, 채운 점 = 신청, 색은 회차 색(--c) */
+.seat{margin-top:auto;padding-top:calc(var(--u)*2);font-size:13px;font-weight:700;line-height:22px}
+.seat em{font-style:normal;display:inline-block;line-height:20px;background:var(--c);color:var(--ink);padding:1px 7px;margin-right:4px;font-weight:800}
+.dots{margin-top:6px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;max-width:180px;min-height:22px}
+.dots b{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c)}
+.dots b.f{background:var(--c)}
+.sess.full{opacity:.62}
+.sess.full.on{opacity:1}
+.err{display:none;margin-top:var(--u);font-size:14px;font-weight:700}
+.q.bad .err{display:block}
+.q.bad legend{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* 처음엔 회차만 보임 */
+.rest{display:none}
+body.picked .rest{display:block;animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.box[hidden]{display:none}
+.box{margin-top:calc(var(--u)*7);border-top:3px solid var(--ink);padding-top:calc(var(--u)*3)}
+.box h3{font-size:18px;font-weight:800}
+.box dl{margin-top:calc(var(--u)*2);display:grid;grid-template-columns:88px 1fr;row-gap:var(--u);font-size:16px}
+.box dt{font-weight:700;color:var(--mu);font-size:14px;line-height:24px}
+.box dd{font-weight:500}
+.box b{font-weight:800}
+.note{margin-top:calc(var(--u)*2);font-size:15px;color:var(--mu)}
+.copy{margin-left:var(--u);font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer;vertical-align:middle}
+.submit{margin-top:calc(var(--u)*5);width:100%;font:inherit;font-size:18px;font-weight:800;color:var(--bg);background:var(--ink);border:0;padding:calc(var(--u)*2.5);cursor:pointer;transition:color .6s}
+.submit:disabled{opacity:.5;cursor:wait}
+.formerr{margin-top:calc(var(--u)*2);font-weight:700;display:none}
+.wrap a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none}
+body.sent .done{display:block;animation:up .5s ease}
+body.sent form,body.sent .intro{display:none}
+.done .big{margin-top:calc(var(--u)*5);font-size:28px;font-weight:800;line-height:1.25;letter-spacing:-.5px}
+.done p{margin-top:calc(var(--u)*2);color:var(--mu)}
+.ft{margin-top:calc(var(--u)*10);border-top:1px solid var(--ink);padding-top:calc(var(--u)*1.5);display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*3);justify-content:space-between;font-size:13px;font-weight:500;line-height:1.4}
+@media (max-width:560px){
+.wrap{padding:calc(var(--u)*4) calc(var(--u)*2.5) calc(var(--u)*8)}
+.hero{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*3)}
+.hero svg{width:104px}
+.t{font-size:28px}
+.sessions{grid-template-columns:1fr}
+.gr{grid-template-columns:72px repeat(4,1fr)}
+.gh{font-size:12px}
+legend{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span id="tag">오픈 워크숍</span><span><a class="ig" href="https://www.instagram.com/playhwi/" target="_blank" rel="noopener">@playhwi</a></span></div>
+<div class="hero"><svg class="hero-svg" viewBox="0 0 181 200" aria-hidden="true"><path d="M168.1,100.0 L168.5,106.8 L168.4,113.6 L168.0,120.4 L167.2,127.0 L165.9,133.5 L164.3,139.9 L162.3,146.0 L159.8,151.9 L157.0,157.6 L153.8,163.0 L150.3,168.1 L146.4,172.8 L142.1,177.2 L137.6,181.2 L132.8,184.9 L127.7,188.1 L122.4,190.9 L116.9,193.2 L111.3,195.1 L105.5,196.5 L99.6,197.5 L93.7,197.9 L87.7,197.9 L81.8,197.5 L75.9,196.5 L70.2,195.1 L64.5,193.2 L59.0,190.9 L53.7,188.1 L48.6,184.9 L43.8,181.2 L39.3,177.2 L35.1,172.8 L31.2,168.1 L27.6,163.0 L24.4,157.6 L21.6,151.9 L19.1,146.0 L17.1,139.9 L15.5,133.5 L14.2,127.0 L13.4,120.4 L13.0,113.6 L12.9,106.8 L13.3,100.0 L14.0,93.2 L15.1,86.4 L16.6,79.6 L18.3,73.0 L20.4,66.5 L22.9,60.1 L25.6,54.0 L28.5,48.1 L31.8,42.4 L35.2,37.0 L38.9,31.9 L42.8,27.2 L46.8,22.8 L51.0,18.8 L55.4,15.1 L59.8,11.9 L64.4,9.1 L69.1,6.8 L73.8,4.9 L78.6,3.5 L83.4,2.5 L88.3,2.1 L93.1,2.1 L98.0,2.5 L102.8,3.5 L107.6,4.9 L112.4,6.8 L117.0,9.1 L121.6,11.9 L126.1,15.1 L130.4,18.8 L134.6,22.8 L138.7,27.2 L142.5,31.9 L146.2,37.0 L149.7,42.4 L152.9,48.1 L155.9,54.0 L158.6,60.1 L161.0,66.5 L163.1,73.0 L164.9,79.6 L166.3,86.4 L167.4,93.2Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(90.7104 103.92) scale(0.2397553516819572)"><g fill="none" stroke="currentColor" stroke-width="10.4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="-66" cy="10" rx="50" ry="68"/><ellipse cx="66" cy="10" rx="50" ry="68"/>
+<path d="M-128,-58 L-116,-128 L-74,-84"/><path d="M128,-58 L116,-128 L74,-84"/>
+<path d="M-140,4 L-188,-4 M-140,30 L-184,36 M140,4 L188,-4 M140,30 L184,36"/></g>
+<circle cx="-66" cy="10" r="11" fill="currentColor"/><circle cx="66" cy="10" r="11" fill="currentColor"/></g><path d="M134.6,22.8 L130.8,28.2 L133.5,29.5 L129.2,35.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><div class="t">클로드에게<br>영혼을 불어넣는 방법</div>
+<div class="s">사전 설문 · AI가 답답한 사람들을 위한 기본 세팅과 실습</div></div>
+</div>
+<div class="rule"></div>
+<p class="intro">답해 주신 내용에 맞춰 1월 온라인 세션을 준비할게요. 3분쯤 걸려요.</p>
+<form id="f" novalidate>
+<fieldset class="q" data-key="session" data-type="radio" data-req="1">
+<legend><span class="n">01</span>어느 세션을 신청하셨나요?</legend>
+<div class="sessions"><label class="sess" style="--c:#8ec5ff" data-id="04" data-color="#8ec5ff" data-area="온라인" data-contact="{&quot;legend&quot;: &quot;이름과 연락처를 알려 주세요.&quot;, &quot;label&quot;: &quot;인스타그램 주소나 전화번호&quot;, &quot;help&quot;: &quot;남겨 주시면 온라인 세션이 열릴 때 가장 먼저 알려드릴게요.&quot;, &quot;placeholder&quot;: &quot;예: @playhwi 또는 010-1234-5678&quot;, &quot;error&quot;: &quot;인스타그램 주소나 전화번호를 적어 주세요.&quot;}">
+<input type="radio" name="session" value="04 온라인 세션 · 1월 · 일정 협의"><span class="chip" style="background:#8ec5ff"></span>
+<span class="sn">오픈 워크숍 04 · 온라인</span><span class="sd">1월 중<br>요일·시간 협의</span><span class="sx">아직 별도 요금 없음</span>
+<span class="sp">온라인</span><span class="sa">접속 방법은 따로 알려 드려요</span></label></div>
+<p class="err" role="alert"></p>
+</fieldset>
+<div class="rest">
+<fieldset class="q" data-key="who" data-type="who">
+<legend><span class="n">02</span><span id="who-legend">이름과 인스타그램 아이디를 알려 주세요.</span></legend>
+<div class="field"><label for="name">이름</label><input class="tx" id="name" name="name" autocomplete="name"></div>
+<div class="field"><label for="insta"><span id="insta-label">인스타그램 아이디</span> <span class="opt" id="insta-opt">선택</span></label><p class="fhelp" id="insta-help">있는 경우에만 적어 주세요.</p><input class="tx" id="insta" name="insta" placeholder="예: @playhwi" autocomplete="off" autocapitalize="off" aria-describedby="insta-help"></div>
+<p class="err" role="alert"></p>
+</fieldset>
+<fieldset class="q" data-key="ai" data-type="check" data-req="1"><legend id="q-ai"><span class="n">03</span>지금 쓰는 AI를 모두 골라 주세요.</legend><div class="opts"><label class="o"><input type="checkbox" name="ai" value="ChatGPT"><i></i><span>ChatGPT</span></label><label class="o"><input type="checkbox" name="ai" value="Claude"><i></i><span>Claude</span></label><label class="o"><input type="checkbox" name="ai" value="Gemini"><i></i><span>Gemini</span></label><label class="o"><input type="checkbox" name="ai" value="피클 뮤즈"><i></i><span>피클 뮤즈</span></label><label class="o"><input type="checkbox" name="ai" value="아직 안 씀"><i></i><span>아직 안 씀</span></label><label class="o other"><input type="checkbox" name="ai" value="__other"><i></i><span>기타</span><input type="text" class="ot" data-for="ai" placeholder="직접 적어 주세요" aria-label="기타 내용"></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="freq" data-type="radio" data-req="1"><legend id="q-freq"><span class="n">04</span>AI를 얼마나 자주 쓰시나요?</legend><div class="opts"><label class="o"><input type="radio" name="freq" value="거의 써 본 적 없다"><i></i><span>거의 써 본 적 없다</span></label><label class="o"><input type="radio" name="freq" value="가끔 궁금한 걸 물어본다"><i></i><span>가끔 궁금한 걸 물어본다</span></label><label class="o"><input type="radio" name="freq" value="일주일에 몇 번 쓴다"><i></i><span>일주일에 몇 번 쓴다</span></label><label class="o"><input type="radio" name="freq" value="거의 매일 쓴다"><i></i><span>거의 매일 쓴다</span></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="plan" data-type="grid" data-req="1"><legend id="q-plan"><span class="n">05</span>쓰고 있는 AI별 요금제를 골라 주세요.</legend><p class="help">안 쓰는 AI는 &quot;안 씀&quot;을 골라 주세요.</p><div class="grid"><div class="gr gh"><span></span><span>안 씀</span><span>무료</span><span>유료(개인)</span><span>회사·팀 계정</span></div><div class="gr" data-row="ChatGPT"><span class="rn">ChatGPT</span><label class="gc"><input type="radio" name="plan_ChatGPT" value="안 씀" aria-label="ChatGPT 안 씀"><i></i><em>안 씀</em></label><label class="gc"><input type="radio" name="plan_ChatGPT" value="무료" aria-label="ChatGPT 무료"><i></i><em>무료</em></label><label class="gc"><input type="radio" name="plan_ChatGPT" value="유료(개인)" aria-label="ChatGPT 유료(개인)"><i></i><em>유료(개인)</em></label><label class="gc"><input type="radio" name="plan_ChatGPT" value="회사·팀 계정" aria-label="ChatGPT 회사·팀 계정"><i></i><em>회사·팀 계정</em></label></div><div class="gr" data-row="Claude"><span class="rn">Claude</span><label class="gc"><input type="radio" name="plan_Claude" value="안 씀" aria-label="Claude 안 씀"><i></i><em>안 씀</em></label><label class="gc"><input type="radio" name="plan_Claude" value="무료" aria-label="Claude 무료"><i></i><em>무료</em></label><label class="gc"><input type="radio" name="plan_Claude" value="유료(개인)" aria-label="Claude 유료(개인)"><i></i><em>유료(개인)</em></label><label class="gc"><input type="radio" name="plan_Claude" value="회사·팀 계정" aria-label="Claude 회사·팀 계정"><i></i><em>회사·팀 계정</em></label></div><div class="gr" data-row="Gemini"><span class="rn">Gemini</span><label class="gc"><input type="radio" name="plan_Gemini" value="안 씀" aria-label="Gemini 안 씀"><i></i><em>안 씀</em></label><label class="gc"><input type="radio" name="plan_Gemini" value="무료" aria-label="Gemini 무료"><i></i><em>무료</em></label><label class="gc"><input type="radio" name="plan_Gemini" value="유료(개인)" aria-label="Gemini 유료(개인)"><i></i><em>유료(개인)</em></label><label class="gc"><input type="radio" name="plan_Gemini" value="회사·팀 계정" aria-label="Gemini 회사·팀 계정"><i></i><em>회사·팀 계정</em></label></div></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="where" data-type="check" data-req="1"><legend id="q-where"><span class="n">06</span>클로드는 어디서 쓰시나요? 모두 골라 주세요.</legend><div class="opts"><label class="o"><input type="checkbox" name="where" value="웹·모바일 앱"><i></i><span>웹·모바일 앱</span></label><label class="o"><input type="checkbox" name="where" value="데스크톱 앱(Cowork 포함)"><i></i><span>데스크톱 앱(Cowork 포함)</span></label><label class="o"><input type="checkbox" name="where" value="Claude Code"><i></i><span>Claude Code</span></label><label class="o"><input type="checkbox" name="where" value="아직 안 씀"><i></i><span>아직 안 씀</span></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="job" data-type="text" data-req="1"><legend id="q-job"><span class="n">07</span>어떤 일을 하고 계신가요?</legend><p class="help">예: 마케팅, 개발, 기획, 1인 사업, 학생</p><input type="text" class="tx" name="job" autocomplete="off" aria-labelledby="q-job"><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="pain" data-type="check" data-req="1"><legend id="q-pain"><span class="n">08</span>AI를 쓰다가 답답했던 점을 모두 골라 주세요.</legend><div class="opts"><label class="o"><input type="checkbox" name="pain" value="입문 - AI를 어디서부터 시작해야 할지 모르겠다"><i></i><span>입문 - AI를 어디서부터 시작해야 할지 모르겠다</span></label><label class="o"><input type="checkbox" name="pain" value="말투 - 답이 뻔하고 말투도 나와 맞지 않는다"><i></i><span>말투 - 답이 뻔하고 말투도 나와 맞지 않는다</span></label><label class="o"><input type="checkbox" name="pain" value="맥락 - 내 상황과 자료를 매번 다시 설명해야 한다"><i></i><span>맥락 - 내 상황과 자료를 매번 다시 설명해야 한다</span></label><label class="o"><input type="checkbox" name="pain" value="검색 - 자료가 많아지면 AI가 필요한 내용을 못 찾는다"><i></i><span>검색 - 자료가 많아지면 AI가 필요한 내용을 못 찾는다</span></label><label class="o"><input type="checkbox" name="pain" value="정리 - 생각이 흐릿해서 뭘 어떻게 시켜야 할지 모르겠다"><i></i><span>정리 - 생각이 흐릿해서 뭘 어떻게 시켜야 할지 모르겠다</span></label><label class="o"><input type="checkbox" name="pain" value="초안 - 아이디어는 있는데 초안으로 만들어 보지 못한다"><i></i><span>초안 - 아이디어는 있는데 초안으로 만들어 보지 못한다</span></label><label class="o"><input type="checkbox" name="pain" value="공유 - 결과물이 대화창에만 남아서 다시 쓰거나 공유하기 어렵다"><i></i><span>공유 - 결과물이 대화창에만 남아서 다시 쓰거나 공유하기 어렵다</span></label><label class="o"><input type="checkbox" name="pain" value="실행 - AI는 답만 해 주고 파일 정리나 웹 작업은 내가 직접 해야 한다"><i></i><span>실행 - AI는 답만 해 주고 파일 정리나 웹 작업은 내가 직접 해야 한다</span></label><label class="o"><input type="checkbox" name="pain" value="반복 - 자주 하는 일도 매번 방법을 처음부터 알려 줘야 한다"><i></i><span>반복 - 자주 하는 일도 매번 방법을 처음부터 알려 줘야 한다</span></label><label class="o"><input type="checkbox" name="pain" value="기억 - 고쳐 달라고 한 걸 다음에 또 틀린다"><i></i><span>기억 - 고쳐 달라고 한 걸 다음에 또 틀린다</span></label><label class="o other"><input type="checkbox" name="pain" value="__other"><i></i><span>기타</span><input type="text" class="ot" data-for="pain" placeholder="직접 적어 주세요" aria-label="기타 내용"></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="learn" data-type="check" data-req="1" data-max="2"><legend id="q-learn"><span class="n">09</span>가장 배우고 싶은 것을 2개까지 골라 주세요.</legend><div class="opts"><label class="o"><input type="checkbox" name="learn" value="01 PERSONA: 내 일에 맞는 역할과 말투로 답하게 하기"><i></i><span>01 PERSONA: 내 일에 맞는 역할과 말투로 답하게 하기</span></label><label class="o"><input type="checkbox" name="learn" value="02 PROJECT: 내 자료를 모두 이해시키기"><i></i><span>02 PROJECT: 내 자료를 모두 이해시키기</span></label><label class="o"><input type="checkbox" name="learn" value="03 INDEXING: 쌓인 자료에서 필요한 내용을 바로 찾게 하기"><i></i><span>03 INDEXING: 쌓인 자료에서 필요한 내용을 바로 찾게 하기</span></label><label class="o"><input type="checkbox" name="learn" value="04 INTERVIEW: 질문을 받으며 흐릿한 생각을 또렷하게 정리하기"><i></i><span>04 INTERVIEW: 질문을 받으며 흐릿한 생각을 또렷하게 정리하기</span></label><label class="o"><input type="checkbox" name="learn" value="05 PROTOTYPE: 아이디어를 눈에 보이는 초안으로 만들기"><i></i><span>05 PROTOTYPE: 아이디어를 눈에 보이는 초안으로 만들기</span></label><label class="o"><input type="checkbox" name="learn" value="06 ARTIFACT: 결과물을 다시 쓰고 공유할 수 있는 페이지로 만들기"><i></i><span>06 ARTIFACT: 결과물을 다시 쓰고 공유할 수 있는 페이지로 만들기</span></label><label class="o"><input type="checkbox" name="learn" value="07 MCP: 내 폴더·크롬·다른 앱에서 하는 일까지 맡기기"><i></i><span>07 MCP: 내 폴더·크롬·다른 앱에서 하는 일까지 맡기기</span></label><label class="o"><input type="checkbox" name="learn" value="08 SKILLS: 자주 하는 일을 한마디로 끝내기"><i></i><span>08 SKILLS: 자주 하는 일을 한마디로 끝내기</span></label><label class="o"><input type="checkbox" name="learn" value="09 CLAUDE.md: 한 번 준 피드백을 계속 기억하게 하기"><i></i><span>09 CLAUDE.md: 한 번 준 피드백을 계속 기억하게 하기</span></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="make" data-type="check" data-req="1"><legend id="q-make"><span class="n">10</span>AI를 활용해 어떤 콘텐츠를 만들고 싶으세요?</legend><p class="help">만들고 싶은 것을 모두 골라 주세요.</p><div class="opts"><label class="o"><input type="checkbox" name="make" value="이미지(그림·포스터·썸네일)"><i></i><span>이미지(그림·포스터·썸네일)</span></label><label class="o"><input type="checkbox" name="make" value="영상(릴스·쇼츠·유튜브)"><i></i><span>영상(릴스·쇼츠·유튜브)</span></label><label class="o"><input type="checkbox" name="make" value="글(블로그·SNS·뉴스레터)"><i></i><span>글(블로그·SNS·뉴스레터)</span></label><label class="o"><input type="checkbox" name="make" value="문서·발표 자료"><i></i><span>문서·발표 자료</span></label><label class="o"><input type="checkbox" name="make" value="일상 앱(가계부·다이어리·습관 기록 등)"><i></i><span>일상 앱(가계부·다이어리·습관 기록 등)</span></label><label class="o"><input type="checkbox" name="make" value="홈페이지·랜딩 페이지"><i></i><span>홈페이지·랜딩 페이지</span></label><label class="o"><input type="checkbox" name="make" value="업무 자동화(메일·일정·보고서)"><i></i><span>업무 자동화(메일·일정·보고서)</span></label><label class="o"><input type="checkbox" name="make" value="게임"><i></i><span>게임</span></label><label class="o other"><input type="checkbox" name="make" value="__other"><i></i><span>기타</span><input type="text" class="ot" data-for="make" placeholder="직접 적어 주세요" aria-label="기타 내용"></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="prep" data-type="check"><legend id="q-prep"><span class="n">11</span>사전 준비물 체크리스트 <span class="opt">선택</span></legend><p class="help">준비된 것에 체크해 주세요. 아직 준비하지 못한 것은 워크숍 전까지 챙겨 주시면 돼요.</p><div class="opts"><label class="o"><input type="checkbox" name="prep" value="노트북(충전기 포함)"><i></i><span>노트북(충전기 포함)</span></label><label class="o"><input type="checkbox" name="prep" value="클로드 데스크톱 앱 설치"><i></i><span>클로드 데스크톱 앱 설치</span></label><label class="o"><input type="checkbox" name="prep" value="클로드 유료 구독(Pro)"><i></i><span>클로드 유료 구독(Pro)</span></label><label class="o"><input type="checkbox" name="prep" value="만들고 싶은 것에 대한 구상(간단한 스케치나 메모)"><i></i><span>만들고 싶은 것에 대한 구상(간단한 스케치나 메모)</span></label></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="focus" data-type="para"><legend id="q-focus"><span class="n">12</span>워크숍에서 중점적으로 배우고 싶은 AI 활용법이 있다면 남겨 주세요. <span class="opt">선택</span></legend><textarea class="tx" name="focus" rows="4" aria-labelledby="q-focus"></textarea><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="online_when" data-type="checkgrid" data-req="1"><legend id="q-online_when"><span class="n">13</span>온라인 세션에 참여할 수 있는 요일과 시간대를 모두 골라 주세요.</legend><p class="help">가능한 칸을 모두 체크해 주세요. 많이 겹치는 때로 정해요.</p><div class="grid cg" style="--cols:3"><div class="gr gh"><span></span><span>오전<br>9–12시</span><span>오후<br>13–18시</span><span>저녁<br>19–22시</span></div><div class="gr"><span class="rn">평일</span><label class="gc"><input type="checkbox" name="online_when" value="평일 오전" aria-label="평일 오전(9–12시)"><i></i></label><label class="gc"><input type="checkbox" name="online_when" value="평일 오후" aria-label="평일 오후(13–18시)"><i></i></label><label class="gc"><input type="checkbox" name="online_when" value="평일 저녁" aria-label="평일 저녁(19–22시)"><i></i></label></div><div class="gr"><span class="rn">주말</span><label class="gc"><input type="checkbox" name="online_when" value="주말 오전" aria-label="주말 오전(9–12시)"><i></i></label><label class="gc"><input type="checkbox" name="online_when" value="주말 오후" aria-label="주말 오후(13–18시)"><i></i></label><label class="gc"><input type="checkbox" name="online_when" value="주말 저녁" aria-label="주말 저녁(19–22시)"><i></i></label></div></div><p class="err" role="alert"></p></fieldset><fieldset class="q" data-key="online_dates" data-type="text"><legend id="q-online_dates"><span class="n">14</span>특히 좋은 날짜나 안 되는 날짜가 있으면 적어 주세요. <span class="opt">선택</span></legend><input type="text" class="tx" name="online_dates" autocomplete="off" aria-labelledby="q-online_dates" placeholder="예: 1월 9일 저녁 좋아요, 15일은 안 돼요"><p class="err" role="alert"></p></fieldset>
+<div class="box" data-s="04"><h3>온라인 세션 안내</h3><p class="note">남겨 주신 인스타그램이나 전화번호로, 세션이 열리면 가장 먼저 알려드릴게요.</p><dl><dt>참가비</dt><dd>아직 별도 요금은 없어요.</dd><dt>일정</dt><dd>골라 주신 요일·시간대 중 많이 겹치는 때로 정해서 알려 드려요.</dd><dt>접속</dt><dd>플랫폼과 접속 방법은 일정이 정해지면 따로 알려 드려요.</dd><dt>준비물</dt><dd>노트북, 클로드 앱, 클로드 유료 구독, 만들고 싶은 것에 대한 구상(간단한 스케치나 메모)</dd></dl></div>
+<div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="submit" type="submit">제출하기</button>
+<p class="formerr" role="alert"></p>
+</div>
+</form>
+<div class="done">
+<div class="big">감사합니다.<br>1월 온라인 세션이 열리면<br>가장 먼저 알려드릴게요.</div>
+<p class="note">답변을 고치고 싶으시면 인스타그램 <a class="ig" href="https://www.instagram.com/playhwi/" target="_blank" rel="noopener">@playhwi</a>로 DM 주세요.</p>
+<div id="donebox"></div>
+</div>
+<div class="ft"><span>© 2026 안홍휘</span><span>문의 <a href="mailto:spacehwi@gmail.com">spacehwi@gmail.com</a> · 인스타그램 <a class="ig" href="https://www.instagram.com/playhwi/" target="_blank" rel="noopener">@playhwi</a></span></div>
+</div>
+<script src="../config.js"></script>
+<script>
+// 응답을 받을 Apps Script 웹 앱 주소는 config.js에 있습니다
+const ENDPOINT = window.SURVEY_ENDPOINT;
+const f = document.getElementById('f');
+const body = document.body;
+const theme = document.querySelector('meta[name=theme-color]');
+// 연락처 칸: 회차에 data-contact 가 있으면 문구를 바꾸고 필수로, 없으면 원래대로
+const whoEls = ['who-legend', 'insta-label', 'insta-help'].map(id => document.getElementById(id));
+const instaInput = document.getElementById('insta');
+const whoBase = [...whoEls.map(el => el.textContent), instaInput.placeholder];
+let contact = null;
+function setContact(card) {
+contact = card.dataset.contact ? JSON.parse(card.dataset.contact) : null;
+const t = contact ? [contact.legend, contact.label, contact.help, contact.placeholder] : whoBase;
+whoEls.forEach((el, i) => el.textContent = t[i]);
+instaInput.placeholder = t[3];
+instaInput.required = !!contact;
+document.getElementById('insta-opt').hidden = !!contact;
+clearBad(instaInput.closest('.q'));
+}
+// 회차를 고르면 화면 색이 바뀝니다
+f.querySelectorAll('.sess input').forEach(inp => inp.addEventListener('change', () => {
+f.querySelectorAll('.sess').forEach(s => s.classList.toggle('on', s.contains(inp)));
+const card = inp.closest('.sess');
+document.documentElement.style.setProperty('--bg', card.dataset.color);
+theme.content = card.dataset.color;
+document.getElementById('tag').textContent = '오픈 워크숍 ' + card.dataset.id + ' · ' + card.dataset.area;
+// 회차별 안내 상자: 그 회차 전용이 있으면 그것, 없으면 기본
+const boxes = [...f.querySelectorAll('.box[data-s]')];
+const own = boxes.some(b => b.dataset.s === card.dataset.id);
+boxes.forEach(b => b.hidden = own ? b.dataset.s !== card.dataset.id : b.dataset.s !== 'default');
+// 그 회차에만 묻는 문항(data-only)
+f.querySelectorAll('.q[data-only]').forEach(q => q.hidden = !q.dataset.only.split(',').includes(card.dataset.id));
+setContact(card);
+body.classList.add('picked');
+clearBad(inp.closest('.q'));
+}));
+// 회차가 하나뿐이면 바로 골라 둡니다
+const only = f.querySelectorAll('.sess input');
+if (only.length === 1) { only[0].checked = true; only[0].dispatchEvent(new Event('change', { bubbles: true })); }
+// 기타 칸에 글을 쓰면 기타가 자동으로 체크됩니다
+f.querySelectorAll('.ot').forEach(t => t.addEventListener('input', () => {
+const box = t.parentElement.querySelector('input[value="__other"]');
+if (t.value.trim()) box.checked = true;
+}));
+// 2개까지만
+f.querySelectorAll('.q[data-max]').forEach(q => {
+const max = +q.dataset.max;
+q.addEventListener('change', e => {
+const on = q.querySelectorAll('input[type=checkbox]:checked');
+if (on.length > max) { e.target.checked = false; showBad(q, max + '개까지만 고를 수 있어요.'); }
+else clearBad(q);
+});
+});
+f.addEventListener('change', e => { const q = e.target.closest('.q'); if (q && !q.dataset.max) clearBad(q); });
+f.addEventListener('input', e => { const q = e.target.closest('.q'); if (q) clearBad(q); });
+function showBad(q, msg) { q.classList.add('bad'); q.querySelector('.err').textContent = msg; }
+function clearBad(q) { q.classList.remove('bad'); }
+function vals(q) {
+const key = q.dataset.key;
+return [...q.querySelectorAll('input[name="' + key + '"]:checked')].map(i => {
+if (i.value !== '__other') return i.value;
+const t = q.querySelector('.ot').value.trim();
+return t ? '기타: ' + t : '';
+}).filter(Boolean);
+}
+function collect() {
+const d = {}; let firstBad = null;
+const bad = (q, m) => { showBad(q, m); firstBad = firstBad || q; };
+f.querySelectorAll('.q').forEach(q => {
+const k = q.dataset.key, t = q.dataset.type, req = q.dataset.req;
+if (q.hidden) { if (t !== 'grid' && t !== 'who') d[k] = ''; return; }
+if (t === 'who') {
+d.name = document.getElementById('name').value.trim(); d.insta = document.getElementById('insta').value.trim();
+// 하이픈 없는 전화번호는 시트에서 앞의 0이 사라지므로 하이픈을 넣어 보냄
+d.insta = d.insta.replace(/^(01\d)[ .]?(\d{3,4})[ .]?(\d{4})$/, '$1-$2-$3');
+if (!d.name) bad(q, '이름을 적어 주세요.');
+else if (contact && !d.insta) bad(q, contact.error);
+} else if (t === 'grid') {
+const rows = [...q.querySelectorAll('.gr[data-row]')];
+rows.forEach(r => { const c = r.querySelector('input:checked'); d['plan_' + r.dataset.row] = c ? c.value : ''; });
+if (rows.some(r => !r.querySelector('input:checked'))) bad(q, 'AI마다 하나씩 골라 주세요.');
+} else if (t === 'checkgrid') {
+d[k] = [...q.querySelectorAll('input:checked')].map(i => i.value).join(', ');
+if (req && !d[k]) bad(q, '가능한 칸을 하나 이상 골라 주세요.');
+} else if (t === 'text' || t === 'para') {
+d[k] = q.querySelector('.tx').value.trim();
+if (req && !d[k]) bad(q, '답을 적어 주세요.');
+} else {
+const v = vals(q);
+const otherOn = q.querySelector('input[value="__other"]:checked');
+if (otherOn && !q.querySelector('.ot').value.trim()) { bad(q, '기타 내용을 적어 주세요.'); }
+d[k] = t === 'radio' ? (v[0] || '') : v.join(', ');
+if (req && !v.length && !otherOn) bad(q, '하나 이상 골라 주세요.');
+}
+});
+d.website = f.querySelector('[name=website]').value;
+d.form = 'offline';
+return { d, firstBad };
+}
+f.addEventListener('submit', async e => {
+e.preventDefault();
+const { d, firstBad } = collect();
+if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+const btn = f.querySelector('.submit'), fe = f.querySelector('.formerr');
+btn.disabled = true; btn.textContent = '보내는 중…'; fe.style.display = 'none';
+try {
+// text/plain으로 보내야 브라우저가 사전 요청(CORS preflight) 없이 바로 보냅니다
+const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(d) });
+const j = await r.json();
+if (!j.ok) throw new Error(j.error || 'fail');
+const nb = f.querySelector('.box:not([hidden])'); if (nb) document.getElementById('donebox').innerHTML = nb.outerHTML;
+bindCopy(document.getElementById('donebox'));
+body.classList.add('sent');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+} catch (err) {
+fe.innerHTML = '보내지 못했어요. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 인스타그램 <a class="ig" href="https://www.instagram.com/playhwi/" target="_blank" rel="noopener">@playhwi</a>로 DM 주세요.';
+fe.style.display = 'block';
+btn.disabled = false; btn.textContent = '제출하기';
+}
+});
+function bindCopy(root) {
+root.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; setTimeout(() => b.textContent = '복사', 1500); }
+catch (e) { b.textContent = '계좌번호를 길게 눌러 복사해 주세요'; }
+});
+}
+bindCopy(document);
+</script>
+</body>
+</html>

@@ -147,6 +147,7 @@ body.sent form,body.sent .intro{display:none}
   <fieldset class="q" data-key="session" data-type="radio" data-req="1">
    <legend><span class="n">01</span>{{SESSION_QUESTION}}</legend>
    <div class="sessions">{{CARDS}}</div>
+   {{MORE}}
    <p class="err" role="alert"></p>
   </fieldset>
 
@@ -215,6 +216,10 @@ setContact(card);
 body.classList.add('picked');
   clearBad(inp.closest('.q'));
 }));
+
+// 회차가 하나뿐이면 바로 골라 둡니다
+const only = f.querySelectorAll('.sess input');
+if (only.length === 1) { only[0].checked = true; only[0].dispatchEvent(new Event('change', { bubbles: true })); }
 
 // 기타 칸에 글을 쓰면 기타가 자동으로 체크됩니다
 f.querySelectorAll('.ot').forEach(t => t.addEventListener('input', () => {
