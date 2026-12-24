@@ -152,9 +152,9 @@ body.sent form,body.sent .intro{display:none}
 
   <div class="rest">
    <fieldset class="q" data-key="who" data-type="who">
-    <legend><span class="n">02</span>이름과 인스타그램 아이디를 알려 주세요.</legend>
+    <legend><span class="n">02</span><span id="who-legend">이름과 인스타그램 아이디를 알려 주세요.</span></legend>
     <div class="field"><label for="name">이름</label><input class="tx" id="name" name="name" autocomplete="name"></div>
-    <div class="field"><label for="insta">인스타그램 아이디 <span class="opt">선택</span></label><p class="fhelp" id="insta-help">있는 경우에만 적어 주세요.</p><input class="tx" id="insta" name="insta" placeholder="예: @{{HANDLE}}" autocomplete="off" autocapitalize="off" aria-describedby="insta-help"></div>
+    <div class="field"><label for="insta"><span id="insta-label">인스타그램 아이디</span> <span class="opt" id="insta-opt">선택</span></label><p class="fhelp" id="insta-help">있는 경우에만 적어 주세요.</p><input class="tx" id="insta" name="insta" placeholder="예: @{{HANDLE}}" autocomplete="off" autocapitalize="off" aria-describedby="insta-help"></div>
     <p class="err" role="alert"></p>
    </fieldset>
    {{QS}}
@@ -183,6 +183,21 @@ const f = document.getElementById('f');
 const body = document.body;
 const theme = document.querySelector('meta[name=theme-color]');
 
+// 연락처 칸: 회차에 data-contact 가 있으면 문구를 바꾸고 필수로, 없으면 원래대로
+const whoEls = ['who-legend', 'insta-label', 'insta-help'].map(id => document.getElementById(id));
+const instaInput = document.getElementById('insta');
+const whoBase = [...whoEls.map(el => el.textContent), instaInput.placeholder];
+let contact = null;
+function setContact(card) {
+  contact = card.dataset.contact ? JSON.parse(card.dataset.contact) : null;
+  const t = contact ? [contact.legend, contact.label, contact.help, contact.placeholder] : whoBase;
+  whoEls.forEach((el, i) => el.textContent = t[i]);
+  instaInput.placeholder = t[3];
+  instaInput.required = !!contact;
+  document.getElementById('insta-opt').hidden = !!contact;
+  clearBad(instaInput.closest('.q'));
+}
+
 // 회차를 고르면 화면 색이 바뀝니다
 f.querySelectorAll('.sess input').forEach(inp => inp.addEventListener('change', () => {
   f.querySelectorAll('.sess').forEach(s => s.classList.toggle('on', s.contains(inp)));
@@ -196,6 +211,7 @@ const own = boxes.some(b => b.dataset.s === card.dataset.id);
 boxes.forEach(b => b.hidden = own ? b.dataset.s !== card.dataset.id : b.dataset.s !== 'default');
 // 그 회차에만 묻는 문항(data-only)
 f.querySelectorAll('.q[data-only]').forEach(q => q.hidden = !q.dataset.only.split(',').includes(card.dataset.id));
+setContact(card);
 body.classList.add('picked');
   clearBad(inp.closest('.q'));
 }));
@@ -238,7 +254,10 @@ function collect() {
     if (q.hidden) { if (t !== 'grid' && t !== 'who') d[k] = ''; return; }
     if (t === 'who') {
       d.name = document.getElementById('name').value.trim(); d.insta = document.getElementById('insta').value.trim();
+      // 하이픈 없는 전화번호는 시트에서 앞의 0이 사라지므로 하이픈을 넣어 보냄
+      d.insta = d.insta.replace(/^(01\d)[ .]?(\d{3,4})[ .]?(\d{4})$/, '$1-$2-$3');
       if (!d.name) bad(q, '이름을 적어 주세요.');
+      else if (contact && !d.insta) bad(q, contact.error);
     } else if (t === 'grid') {
       const rows = [...q.querySelectorAll('.gr[data-row]')];
       rows.forEach(r => { const c = r.querySelector('input:checked'); d['plan_' + r.dataset.row] = c ? c.value : ''; });

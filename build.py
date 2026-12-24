@@ -45,7 +45,9 @@ def build(c, outdir, root):
         dots = ''.join(f'<b{" class=f" if i < n else ""}></b>' for i in range(cap))
         return (f'<span class="seat">{"<em>마감</em> " if full else ""}{n} / {cap}명' + ('' if full else f' · {cap - n}자리 남음') +
                 f'</span><span class="dots" role="img" aria-label="정원 {cap}명 중 {n}명 신청">{dots}</span>')
-    cards = ''.join(f'''<label class="sess{' full' if s.get('capacity') and s.get('count', 0) >= s['capacity'] else ''}" style="--c:{s["color"]}" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}">
+    def contact(s):  # 이 회차는 연락처가 필수이고, 02번 문항의 문구가 바뀜
+        return f' data-contact="{esc(json.dumps(s["contact"], ensure_ascii=False))}"' if s.get('contact') else ''
+    cards = ''.join(f'''<label class="sess{' full' if s.get('capacity') and s.get('count', 0) >= s['capacity'] else ''}" style="--c:{s["color"]}" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}"{contact(s)}>
     <input type="radio" name="session" value="{esc(s["value"])}"><span class="chip" style="background:{s["color"]}"></span>
     <span class="sn">{esc(c["tag"])} {s["id"]} · {s["area"]}</span><span class="sd">{s["date"]}{'<br>' + s['time'] if s.get('time') else ''}</span>''' + (f'<span class="sx">{s["note"]}</span>' if s.get('note') else '') + f'''
     <span class="sp">{s["place"]}</span><span class="sa">{s["address"]}</span>{seats(s)}</label>''' for s in c['sessions'])
