@@ -2,7 +2,7 @@
 // 웹 페이지(GitHub Pages)가 보낸 응답을 응답 시트의 폼별 탭에 한 줄씩 쌓습니다.
 // 배포: [배포] → [새 배포] → 유형 "웹 앱" → 실행 계정 "나", 액세스 권한 "모든 사용자"
 var SHEET_ID = '1TAt5fQPo7tdf_hLqXXwLMYpKps76T3LgxIzVes_U8DE';
-// 온라인 세션 신청이 들어오면 이 주소로 알림 메일을 보내요.
+// 워크숍 신청이 들어오면 이 주소로 알림 메일을 보내요.
 var NOTIFY_TO = 'spacehwi@gmail.com';
 // 폼마다 [탭 이름, 열 목록]. 열 = [키, 시트 머리글], 순서 = 시트 열 순서. build.py 가 survey.json 들을 보고 채웁니다.
 var FORMS = {
@@ -51,9 +51,7 @@ function doPost(e) {
       });
       sh.appendRow(row);
     } finally { lock.releaseLock(); }
-    if (String(d.session).indexOf('온라인') >= 0) {
-      try { notify_(d); } catch (err) { console.error('알림 메일 실패: ' + err); } // 메일이 실패해도 신청은 저장됨
-    }
+    try { notify_(d); } catch (err) { console.error('알림 메일 실패: ' + err); } // 메일이 실패해도 신청은 저장됨
     return out({ ok: true });
   } catch (err) {
     return out({ ok: false, error: String(err) });
@@ -62,19 +60,18 @@ function doPost(e) {
 
 function notify_(d) {
   var v = function (k) { return String(d[k] == null ? '' : d[k]).slice(0, 500) || '(없음)'; };
+  var online = String(d.session).indexOf('온라인') >= 0;
+  var when = online ? ['가능한 요일·시간대: ' + v('online_when'), '좋은/안 되는 날짜: ' + v('online_dates')] : [];
   MailApp.sendEmail(NOTIFY_TO,
-    '[온라인 워크숍 신청] ' + v('name').replace(/\s+/g, ' ').slice(0, 50),
+    '[워크숍 신청] ' + v('name').replace(/\s+/g, ' ').slice(0, 50) + ' · ' + v('session').split(' · ')[0].slice(0, 30),
     ['이름: ' + v('name'),
      '연락처: ' + v('insta'),
-     '가능한 요일·시간대: ' + v('online_when'),
-     '좋은/안 되는 날짜: ' + v('online_dates'),
-     '세션: ' + v('session'),
-     '',
-     '응답 시트: https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit'].join('\n'));
+     '세션: ' + v('session')].concat(when, ['',
+     '응답 시트: https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit']).join('\n'));
 }
 
 // 편집기에서 한 번 실행: 메일 보내기 권한을 승인하고 시험 메일을 보냅니다.
-function testMail() { notify_({ name: '알림 시험', insta: '@playhwi', online_when: '평일 저녁', session: '04 온라인 세션 (시험 메일이에요, 실제 신청 아님)' }); }
+function testMail() { notify_({ name: '알림 시험', insta: '@playhwi', session: '03 서귀포 세션 (시험 메일이에요, 실제 신청 아님)' }); }
 
 // 주소를 브라우저로 열었을 때 살아 있는지 확인용
 function doGet() { return out({ ok: true, alive: true }); }
