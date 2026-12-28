@@ -38,6 +38,7 @@ def build(c, outdir, root):
             raise SystemExit('grid 문항의 key 는 지금 "plan" 하나만 지원해요.')
 
     def seats(s):  # 신청 인원 / 정원. count 없으면 표시 안 함, capacity 없으면 인원만
+        if s.get('closed'): return '<span class="seat"><em>마감</em></span>'
         if 'count' not in s: return ''
         n, cap = s['count'], s.get('capacity')
         if not cap: return f'<span class="seat">신청 {n}명 · 정원 없음</span>'
@@ -47,8 +48,12 @@ def build(c, outdir, root):
                 f'</span><span class="dots" role="img" aria-label="정원 {cap}명 중 {n}명 신청">{dots}</span>')
     def contact(s):  # 이 회차는 연락처가 필수이고, 02번 문항의 문구가 바뀜
         return f' data-contact="{esc(json.dumps(s["contact"], ensure_ascii=False))}"' if s.get('contact') else ''
-    cards = ''.join(f'''<label class="sess{' full' if s.get('capacity') and s.get('count', 0) >= s['capacity'] else ''}" style="--c:{s["color"]}" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}"{contact(s)}>
-    <input type="radio" name="session" value="{esc(s["value"])}"><span class="chip" style="background:{s["color"]}"></span>
+    def shut(s):  # 끝났거나(closed) 정원이 찬 회차
+        return bool(s.get('closed') or (s.get('capacity') and s.get('count', 0) >= s['capacity']))
+    def cap(s):  # 열려 있는 정원 회차는 화면에서 신청 수를 다시 받아 옴
+        return f' data-cap="{s["capacity"]}"' if s.get('capacity') and not s.get('closed') else ''
+    cards = ''.join(f'''<label class="sess{' full' if shut(s) else ''}"{cap(s)} style="--c:{s["color"]}" data-id="{s["id"]}" data-color="{s["color"]}" data-area="{s["area"]}"{contact(s)}>
+    <input type="radio" name="session" value="{esc(s["value"])}"{' disabled' if shut(s) else ''}><span class="chip" style="background:{s["color"]}"></span>
     <span class="sn">{esc(c["tag"])} {s["id"]} · {s["area"]}</span><span class="sd">{s["date"]}{'<br>' + s['time'] if s.get('time') else ''}</span>''' + (f'<span class="sx">{s["note"]}</span>' if s.get('note') else '') + f'''
     <span class="sp">{s["place"]}</span><span class="sa">{s["address"]}</span>{seats(s)}</label>''' for s in c['sessions'])
 
@@ -82,6 +87,11 @@ def columns(c):
 js = lambda s: "'" + str(s).replace('\\', '\\\\').replace("'", "\\'") + "'"
 main = json.load(open(os.path.join(D, 'survey.json'), encoding='utf-8'))
 configs = [(main, D, '')] + [(json.load(open(p, encoding='utf-8')), os.path.dirname(p), '../') for p in sorted(glob.glob(os.path.join(D, '*', 'survey.json')))]
+limits = {}  # 회차 값 → 정원(끝난 회차는 0). Apps Script 가 이 수를 넘는 신청을 받지 않음
+for c, _, _ in configs:
+    for s in c['sessions']:
+        if s.get('closed'): limits[s['value']] = 0
+        elif s.get('capacity'): limits[s['value']] = s['capacity']
 forms, merged = [], {}  # form_id 가 같은 폼은 같은 탭에 쌓이므로 열을 합침
 for c, outdir, root in configs:
     print(os.path.relpath(outdir, D) + '/index.html', build(c, outdir, root), 'bytes')
@@ -92,6 +102,7 @@ for fid, (tab, cols) in merged.items():
     forms.append(f"  {js(fid)}: {{ tab: {js(tab)}, cols: [\n" + ',\n'.join(f'    [{js(k)}, {js(v)}]' for k, v in cols) + '\n  ] }')
 p = os.path.join(D, 'apps-script', 'Code.gs'); g = open(p, encoding='utf-8').read()
 g = re.sub(r"var SHEET_ID = '.*?';", f"var SHEET_ID = '{main['sheet_id']}';", g)
+g = re.sub(r'var LIMITS = \{.*?\n\};', lambda m: 'var LIMITS = {\n' + ',\n'.join(f'  {js(k)}: {v}' for k, v in limits.items()) + '\n};', g, flags=re.S)
 g = re.sub(r'var FORMS = \{.*?\n\};', lambda m: 'var FORMS = {\n' + ',\n'.join(forms) + '\n};', g, flags=re.S)
 open(p, 'w', encoding='utf-8').write(g)
 print('Code.gs 폼', len(forms), '개')

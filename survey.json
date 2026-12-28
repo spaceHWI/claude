@@ -20,6 +20,7 @@
   "sessions": [
     {
       "id": "01",
+      "closed": true,
       "count": 15,
       "capacity": 15,
       "area": "제주시",
@@ -33,6 +34,7 @@
     },
     {
       "id": "02",
+      "closed": true,
       "count": 10,
       "capacity": 20,
       "area": "사계",

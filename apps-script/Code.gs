@@ -27,6 +27,13 @@ var FORMS = {
   ] }
 };
 
+// 회차 값 → 정원. 0 이면 마감. build.py 가 survey.json 을 보고 채웁니다.
+var LIMITS = {
+  '01 제주시 세션 · 12/20(일) 14:00~17:00 · 이루다 잉글리시': 0,
+  '02 사계 세션 · 12/23(수) 17:00~20:00 · 오피스제주 사계점 1층 세미나실': 0,
+  '03 서귀포 세션 · 1/4(월) 13:00~16:00 · 스톤 서귀포': 10
+};
+
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
@@ -38,6 +45,10 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       var sh = tab_(F);
+      if (LIMITS.hasOwnProperty(d.session)) {
+        var names = taken_(sh, d.session); // 이미 신청한 사람이 다시 내는 건 받아요
+        if (LIMITS[d.session] === 0 || (!names[key_(d.name)] && Object.keys(names).length >= LIMITS[d.session])) return out({ ok: false, error: 'full' });
+      }
       // 머리글 이름으로 칸을 찾아 넣어요. 시트에 직접 만든 열(예: 입금여부)은 비워 두고, 없는 머리글은 맨 끝에 새로 만들어요.
       var head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(String);
       var row = head.map(function () { return ''; });
@@ -58,6 +69,20 @@ function doPost(e) {
   }
 }
 
+function key_(name) { return 'n:' + String(name).replace(/\s+/g, ''); }
+
+// 그 회차의 신청자(이름 기준, 한 사람은 한 번). 입금여부에 취소·테스트·불참이라고 적은 줄은 빼요.
+function taken_(sh, session) {
+  var rows = sh.getDataRange().getValues();
+  var head = rows[0].map(String);
+  var s = head.indexOf('어느 세션을 신청하셨나요?'), n = head.indexOf('이름'), p = head.indexOf('입금여부');
+  var names = {};
+  rows.slice(1).forEach(function (r) {
+    if (String(r[s]) === session && !(p >= 0 && /취소|테스트|불참/.test(String(r[p])))) names[key_(r[n])] = true;
+  });
+  return names;
+}
+
 function notify_(d) {
   var v = function (k) { return String(d[k] == null ? '' : d[k]).slice(0, 500) || '(없음)'; };
   var online = String(d.session).indexOf('온라인') >= 0;
@@ -74,7 +99,12 @@ function notify_(d) {
 function testMail() { notify_({ name: '알림 시험', insta: '@playhwi', session: '03 서귀포 세션 (시험 메일이에요, 실제 신청 아님)' }); }
 
 // 주소를 브라우저로 열었을 때 살아 있는지 확인용
-function doGet() { return out({ ok: true, alive: true }); }
+// 폼 화면은 여기서 회차별 신청 수를 받아 와요(이름 같은 개인 정보는 보내지 않음).
+function doGet() {
+  var seats = {}, sh = tab_(FORMS.offline);
+  for (var k in LIMITS) if (LIMITS[k] > 0) seats[k] = Object.keys(taken_(sh, k)).length;
+  return out({ ok: true, alive: true, seats: seats });
+}
 
 function tab_(F) {
   var ss = SpreadsheetApp.openById(SHEET_ID);
