@@ -219,6 +219,9 @@ boxes.forEach(b => b.hidden = own ? b.dataset.s !== card.dataset.id : b.dataset.
 // 그 회차에만 묻는 문항(data-only)
 f.querySelectorAll('.q[data-only]').forEach(q => q.hidden = !q.dataset.only.split(',').includes(card.dataset.id));
 setContact(card);
+// 숨긴 문항이 있어도 번호가 이어지게
+let n = 0;
+f.querySelectorAll('.q').forEach(q => { const el = q.querySelector('.n'); if (el && !q.hidden) el.textContent = String(++n).padStart(2, '0'); });
 body.classList.add('picked');
 clearBad(inp.closest('.q'));
 }));
@@ -230,6 +233,20 @@ f.querySelectorAll('.ot').forEach(t => t.addEventListener('input', () => {
 const box = t.parentElement.querySelector('input[value="__other"]');
 if (t.value.trim()) box.checked = true;
 }));
+// 매주 열리는 회차: 내일부터 가까운 날짜를 보여 줌(한국 시간). skip 에 적은 날은 뺌
+f.querySelectorAll('.q[data-weekly]').forEach(q => {
+const w = JSON.parse(q.dataset.weekly), box = q.querySelector('.opts'), key = q.dataset.key;
+const d = new Date(Date.now() + 9 * 3600e3); // UTC 값이 곧 한국 날짜
+let n = 0;
+for (let i = 0; i < 400 && n < w.count; i++) {
+d.setUTCDate(d.getUTCDate() + 1);
+const iso = d.toISOString().slice(0, 10);
+if (d.getUTCDay() !== w.day || iso < w.start || w.skip.includes(iso)) continue;
+const v = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + '일월화수목금토'[w.day] + ')';
+box.insertAdjacentHTML('beforeend', '<label class="o"><input type="radio" name="' + key + '" value="' + v + '"><i></i><span>' + v + '</span></label>');
+n++;
+}
+});
 // 2개까지만
 f.querySelectorAll('.q[data-max]').forEach(q => {
 const max = +q.dataset.max;

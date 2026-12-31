@@ -10,6 +10,7 @@ var FORMS = {
     ['session', '어느 세션을 신청하셨나요?'],
     ['name', '이름'],
     ['insta', '인스타그램 아이디'],
+    ['thu_date', '목요 워크숍에 참석할 날짜를 골라 주세요.'],
     ['ai', '지금 쓰는 AI를 모두 골라 주세요.'],
     ['freq', 'AI를 얼마나 자주 쓰시나요?'],
     ['plan_ChatGPT', '쓰고 있는 AI별 요금제를 골라 주세요. [ChatGPT]'],
@@ -88,6 +89,7 @@ function notify_(d) {
   var v = function (k) { return String(d[k] == null ? '' : d[k]).slice(0, 500) || '(없음)'; };
   var online = String(d.session).indexOf('온라인') >= 0;
   var when = online ? ['가능한 요일·시간대: ' + v('online_when'), '좋은/안 되는 날짜: ' + v('online_dates')] : [];
+  if (d.thu_date) when.push('참석 날짜: ' + v('thu_date'));
   MailApp.sendEmail(NOTIFY_TO,
     '[워크숍 신청] ' + v('name').replace(/\s+/g, ' ').slice(0, 50) + ' · ' + v('session').split(' · ')[0].slice(0, 30),
     ['이름: ' + v('name'),

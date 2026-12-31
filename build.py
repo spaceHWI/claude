@@ -9,7 +9,7 @@ def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('"'
 
 def qhtml(n, q):
     key, typ, req = q['key'], q['type'], q.get('required', False)
-    h = f'<fieldset class="q" data-key="{key}" data-type="{typ}"' + (f' data-only="{q["only"]}" hidden' if q.get('only') else '') + (' data-req="1"' if req else '') + (f' data-max="{q["max"]}"' if q.get('max') else '') + '>'
+    h = f'<fieldset class="q" data-key="{key}" data-type="{typ}"' + (f' data-only="{q["only"]}" hidden' if q.get('only') else '') + (' data-req="1"' if req else '') + (f' data-max="{q["max"]}"' if q.get('max') else '') + (f" data-weekly='{json.dumps(q['weekly'])}'" if q.get('weekly') else '') + '>'
     h += f'<legend id="q-{key}"><span class="n">{n:02d}</span>{esc(q["title"])}' + ('' if req else ' <span class="opt">선택</span>') + '</legend>'
     if q.get('help'): h += f'<p class="help">{esc(q["help"])}</p>'
     ch = q.get('choices', [])
