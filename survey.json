@@ -17,6 +17,7 @@
   "sheet_id": "1TAt5fQPo7tdf_hLqXXwLMYpKps76T3LgxIzVes_U8DE",
   "sheet_tab": "웹폼 응답",
   "session_question": "어느 세션을 신청하셨나요?",
+  "session_label": "어떤 세션을 신청하시겠어요?",
   "sessions": [
     {
       "id": "03",

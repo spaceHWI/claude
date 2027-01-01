@@ -68,7 +68,8 @@ def build(c, outdir, root):
     hero = open(os.path.join(D, c['hero_svg']), encoding='utf-8').read().strip() if c.get('hero_svg') else ''
     V = {'FORM_ID': c['form_id'], 'ROOT': root, 'PAGE_TITLE': esc(c['page_title']), 'DESCRIPTION': esc(c['description']), 'BASE_BG': c['base_bg'], 'URL': c['url'],
          'TAG': esc(c['tag']), 'IG_LINK': ig, 'IG_LINK_JS': ig.replace("'", "\\'"), 'HANDLE': h, 'TITLE_HTML': c['title_html'],
-         'SUBTITLE': esc(c['subtitle']), 'INTRO': esc(c['intro']), 'SESSION_QUESTION': esc(c['session_question']),
+         'SUBTITLE': esc(c['subtitle']), 'INTRO': esc(c['intro']), 'SESSION_QUESTION': esc(c.get('session_label', c['session_question'])),  # 화면 문구. session_question 은 시트 머리글이라 바꾸지 않음
+        
          'HERO': hero, 'CARDS': cards, 'QS': ''.join(qhtml(i + 3, q) for i, q in enumerate(c['questions'])),
          'NOTICE': notice, 'MORE': more, 'DONE_HTML': c['done_html'], 'YEAR': str(c['year']), 'OWNER': esc(c['owner']), 'EMAIL': c['email']}
     t = open(os.path.join(D, 'template.html'), encoding='utf-8').read()
